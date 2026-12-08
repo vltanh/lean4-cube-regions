@@ -1,6 +1,7 @@
 module
 
 public import CubeRegions.Four.CertificateCircuits
+meta import CubeRegions.Four.CertificateCircuits
 
 /-! Exact face-incidence audit for the 183-region arrangement. It uses only the
 integer facet rows of the four cubes. Each selected solid intersection contains

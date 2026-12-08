@@ -82,7 +82,7 @@ private theorem slack_fold (c : Circuit) (a : Row) (p : Point) :
   | nil => simp
   | cons t c ih =>
     simp only [List.foldl_cons, ih, accumulate, slack_addMultiple, List.map_cons,
-      List.sum_cons, weightedSlack, Int.cast_natCast] <;> ring
+      List.sum_cons, weightedSlack, Int.ofNat_eq_natCast, Int.cast_natCast] <;> ring
 
 /-- Every Farkas circuit in the table passes its individual arithmetic check. -/
 theorem circuit_valid (i : Nat) (hi : i < circuitCount) : circuitOK i = true := by
