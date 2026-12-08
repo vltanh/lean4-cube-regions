@@ -163,3 +163,7 @@ commit. [Palomar preflight](.github/workflows/palomar_preflight_three.yml)
 ## Contributors
 
 The-Anh Vu-Le maintains the formalization. [Credits](docs/Three/CREDITS.md)
+
+## Four-cube research extension (partial)
+
+The unrestricted maximum for four cubes is not yet determined. The research note proves the interval **183–195**, reproduces the known rational 183 configuration independently, and restricts any improvement to highly degenerate pair contacts and rich triple intersections. See [four-cube research note](docs/Four/README.md) and [uncompiled supplementary Lean draft](drafts/Four/UpperBound.lean). The existing checked three-cube library and Palomar targets are unchanged.
