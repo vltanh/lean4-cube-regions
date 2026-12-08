@@ -6,6 +6,8 @@ Machine-checked proofs that three Euclidean cube surfaces enclose at most 67
 bounded regions and that the Escher compound attains 67. Each cube can have
 its own center, orientation and positive side length.
 
+The four-cube paper proves that **183 is the exact maximum when all four centers coincide**, even with independent side lengths. With all centers free, the paper bounds are **183–189**. For one explicit triple, 183 is also optimal over every possible fourth cube. [Four-cube paper](docs/Four/paper/README.md) · [Construction and Lean draft](docs/Four/README.md)
+
 ## Definitions
 
 The objects in the theorem statements are defined in

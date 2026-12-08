@@ -45,7 +45,7 @@ theorem pair_alexander (top : PolyhedralTopology) (A B : Polyhedron) :
 
 /-- Assign each component a covering set containing its chosen point.
 Preconnectedness ensures that distinct components receive distinct labels. -/
-private theorem components_le_preconnected_cover {ι : Type} (S : Set Point)
+theorem components_le_preconnected_cover {ι : Type} (S : Set Point)
     (U : ι → Set Point) (cover : S = ⋃ i, U i) (hU : ∀ i, IsPreconnected (U i)) :
     Cardinal.mk (ConnectedComponents S) ≤ Cardinal.mk ι := by
   classical
