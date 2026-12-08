@@ -151,7 +151,8 @@ private theorem group_cover (r : Fin 6) :
       exact ⟨mem_iUnion.mpr ⟨order r t, ht.1⟩, ht.2⟩
   rw [h]
   ext x
-  simp [Set.mem_iUnion, Fin.exists_fin_succ, group, Set.mem_union] <;> tauto
+  simp [Set.mem_iUnion, Fin.exists_fin_succ, group, Set.mem_union]
+  tauto
 
 private theorem rank_seven (top : PolyhedralTopology) (r s : Fin 6)
     (hr : owner s = other r) (hs : other s = owner r) :

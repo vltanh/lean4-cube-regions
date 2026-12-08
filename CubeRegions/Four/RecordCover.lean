@@ -63,7 +63,13 @@ private theorem mem_solid {i : Fin 4} {x : Point} :
     have h5 := h 5
     simp [side, level] at h0 h1 h2 h3 h4 h5
     apply abs_le.mpr
-    fin_cases j <;> constructor <;> linarith
+    fin_cases j
+    · change -(denominator i : ℝ) ≤ numerator i 0 x ∧ numerator i 0 x ≤ (denominator i : ℝ)
+      exact ⟨by linarith only [h1], h0⟩
+    · change -(denominator i : ℝ) ≤ numerator i 1 x ∧ numerator i 1 x ≤ (denominator i : ℝ)
+      exact ⟨by linarith only [h3], h2⟩
+    · change -(denominator i : ℝ) ≤ numerator i 2 x ∧ numerator i 2 x ≤ (denominator i : ℝ)
+      exact ⟨by linarith only [h5], h4⟩
 
 private theorem strict_interior {i : Fin 4} {x : Point} :
     x ∈ interior (cube i).carrier ↔ ∀ f, side i f x < level i := by
@@ -90,7 +96,16 @@ private theorem strict_interior {i : Fin 4} {x : Point} :
     let U : Set Point := ⋂ f : Fin 6, {y | side i f y < level i}
     have ho : IsOpen U := isOpen_iInter_of_finite fun f => by
       apply isOpen_lt _ continuous_const
-      fin_cases f <;> simp [side, numerator] <;> fun_prop
+      have hc (j : Fin 3) : Continuous (fun y : Point => numerator i j y) := by
+        unfold numerator
+        fun_prop
+      fin_cases f
+      · exact hc 0
+      · exact (hc 0).neg
+      · exact hc 1
+      · exact (hc 1).neg
+      · exact hc 2
+      · exact (hc 2).neg
     have hs : U ⊆ (cube i).carrier := fun y hy =>
       mem_solid.mpr fun f => (show side i f y < level i from mem_iInter.mp hy f).le
     exact interior_maximal hs ho (mem_iInter.mpr hx)
@@ -245,7 +260,7 @@ private theorem choose_side {x : Point} (hx : x ∈ wallsᶜ) (i : Fin 4) :
     change 0 = f.val + 1 at hbad
     omega
   · rw [mem_solid] at h
-    push_neg at h
+    push Not at h
     obtain ⟨f, hf⟩ := h
     let a : Fin 7 := ⟨f.val + 1, by omega⟩
     refine ⟨a, ?_, ?_⟩
@@ -291,7 +306,7 @@ theorem cover_point {x : Point} :
       exact (ha i).2 _ hi
     | true =>
       simp [hb] at hi ⊢
-      exact (ha i).1 hi
+      exact (ha i).1 (congrArg Fin.val hi)
   · rintro (ho | ⟨m,p,hp⟩)
     · exact free_iff.mpr fun i hf => ho i ((cube i).compact_carrier.isClosed.frontier_subset hf)
     · exact free_iff.mpr fun i => (patch_status hp i).2

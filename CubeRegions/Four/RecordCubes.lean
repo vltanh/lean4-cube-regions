@@ -47,10 +47,12 @@ private def frame (i : Fin 4) : Point ≃ₗ[ℝ] Point where
     fin_cases i <;> fin_cases j <;> norm_num [worldCoords, localCoords, numerator, axes, denominator] <;> ring
   map_add' x y := by
     funext j
-    simp [localCoords, numerator] <;> ring
+    simp [localCoords, numerator]
+    ring
   map_smul' a x := by
     funext j
-    simp [localCoords, numerator, smul_eq_mul] <;> ring
+    simp [localCoords, numerator, smul_eq_mul]
+    ring
 
 /-- Four ordinary cubes of side length two, with the origin as their common center. -/
 @[no_expose] def cube (i : Fin 4) : Cube where

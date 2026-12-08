@@ -51,7 +51,7 @@ private theorem two_traces (top : PolyhedralTopology) (A B C : Polyhedron) :
   let T := frontier B.carrier ∩ frontier C.carrier
   have hS : SurfaceComplex S := .inter (.boundary A) (.boundary C)
   have hT : SurfaceComplex T := .inter (.boundary B) (.boundary C)
-  letI := (SurfaceComplex.inter hS hT).finite_components
+  let := (SurfaceComplex.inter hS hT).finite_components
   have meet : S ∩ T = tripleBoundary A B C := by
     ext x
     simp only [S, T, tripleBoundary, Set.mem_inter_iff]
@@ -75,7 +75,7 @@ private theorem three_traces (top : PolyhedralTopology) (A B C D : Polyhedron) :
   let T := frontier C.carrier ∩ frontier D.carrier
   have hS : SurfaceComplex S := .inter (.union (.boundary A) (.boundary B)) (.boundary D)
   have hT : SurfaceComplex T := .inter (.boundary C) (.boundary D)
-  letI := (SurfaceComplex.inter hS hT).finite_components
+  let := (SurfaceComplex.inter hS hT).finite_components
   have meet : S ∩ T = tripleBoundary A C D ∪ tripleBoundary B C D := by
     ext x
     simp only [S, T, tripleBoundary, Set.mem_union, Set.mem_inter_iff]

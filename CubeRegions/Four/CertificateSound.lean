@@ -25,7 +25,7 @@ theorem cell_append (a b : List Nat) : cell (a ++ b) = cell a ∩ cell b := by
 
 theorem cell_open (ids : List Nat) : IsOpen (cell ids) := by
   induction ids with
-  | nil => simpa [cell] using (isOpen_univ : IsOpen (Set.univ : Set Point))
+  | nil => simp [cell]
   | cons i ids ih =>
     have h : cell (i :: ids) = {p : Point | 0 < (oriented i).slack p} ∩ cell ids := by
       ext p
@@ -82,7 +82,8 @@ private theorem slack_fold (c : Circuit) (a : Row) (p : Point) :
   | nil => simp
   | cons t c ih =>
     simp only [List.foldl_cons, ih, accumulate, slack_addMultiple, List.map_cons,
-      List.sum_cons, weightedSlack, Int.ofNat_eq_natCast, Int.cast_natCast] <;> ring
+      List.sum_cons, weightedSlack, Int.ofNat_eq_natCast, Int.cast_natCast]
+    ring
 
 /-- Every Farkas circuit in the table passes its individual arithmetic check. -/
 theorem circuit_valid (i : Nat) (hi : i < circuitCount) : circuitOK i = true := by
