@@ -184,8 +184,9 @@ private theorem rank_seven (top : PolyhedralTopology) (r s : Fin 6)
         · exact group_connected r k
         · exact group_connected s k
       _ = 8 := by norm_num [Cardinal.mk_fintype]
-  have hn := Cardinal.toNat_le_toNat hc (show (8 : Cardinal) < Cardinal.aleph0 from by simp)
-  have hn' : Nat.card (ConnectedComponents (pairPatches A B)) ≤ 8 := by simpa [Nat.card] using hn
+  have hn : Nat.card (ConnectedComponents (pairPatches A B)) ≤ 8 :=
+    (Cardinal.toNat_le_toNat hc (Cardinal.ofNat_lt_aleph0 (n := 8))).trans_eq
+      (Cardinal.toNat_ofNat 8)
   have hb : pairRank A B ≤ 7 := by
     rw [pairRank, pair_alexander top]
     omega

@@ -123,7 +123,7 @@ private theorem patch_iff (m : Fin 15) (p : Fin (patchCount (m.val + 1))) (x : P
     have hrows := fun (r : Nat) (hr : r ∈ patchRows (m.val + 1) p.val) => hx r hr
     cases hbit : insideBit (m.val + 1) i.val with
     | false =>
-      simp only [Bool.false_eq_true, if_false]
+      simp [hbit]
       let f := digit (m.val + 1) p.val i
       have hr : 12*i.val + 2*f.val + 1 ∈ patchRows (m.val + 1) p.val := by
         apply List.mem_flatMap.mpr
@@ -133,12 +133,12 @@ private theorem patch_iff (m : Fin 15) (p : Fin (patchCount (m.val + 1))) (x : P
       rw [(row_slacks i f x).2] at hv
       exact sub_pos.mp hv
     | true =>
-      simp only [if_true]
+      simp [hbit]
       intro f
       have hr : 12*i.val + 2*f.val ∈ patchRows (m.val + 1) p.val := by
         apply List.mem_flatMap.mpr
         refine ⟨i.val, List.mem_range.mpr i.isLt, ?_⟩
-        simp only [hbit, if_true, List.mem_map]
+        simp only [hbit, ite_true, List.mem_map]
         exact ⟨f.val, List.mem_range.mpr f.isLt, rfl⟩
       have hv := hrows _ hr
       rw [(row_slacks i f x).1] at hv
@@ -154,7 +154,7 @@ private theorem patch_iff (m : Fin 15) (p : Fin (patchCount (m.val + 1))) (x : P
       have hv : level i < side i (digit (m.val + 1) p.val i) x := by simpa [i, hb] using hi
       exact ((row_slacks i (digit (m.val + 1) p.val i) x).2).symm ▸ sub_pos.mpr hv
     | true =>
-      simp only [hb, if_true, List.mem_map] at hr
+      simp only [hb, ite_true, List.mem_map] at hr
       rcases hr with ⟨b, hb', rfl⟩
       let f : Fin 6 := ⟨b, List.mem_range.mp hb'⟩
       have hs : ∀ f, side i f x < level i := by simpa [i, hb] using hi

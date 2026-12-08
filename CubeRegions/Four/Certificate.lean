@@ -2,7 +2,7 @@ module
 
 public import CubeRegions.Four.CertificateCircuits
 public import CubeRegions.Four.CertificatePatches
-import Mathlib.Tactic.FinCases
+public import Mathlib
 
 /-! Finite verification for the four-cube witness.
 

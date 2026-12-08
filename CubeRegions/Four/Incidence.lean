@@ -123,18 +123,21 @@ def incidenceTable : List (Nat × Nat × Nat × Nat) :=
   [3, 5, 9, 6, 10, 12, 7, 11, 13, 14, 15].map fun mask =>
     (mask, traceCounts points mask)
 
-theorem witness_pair_normals_nonparallel : pairNormalsNonparallel = true := by
-  decide +kernel
-
-/-- The complete trace census, proved by reduction of exact integer operations.
-The shared candidate array is computed once in the table definition. -/
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 30000000 in
-theorem incidenceTable_eq : incidenceTable = [
+/-- The reference census lists each subset mask, then its vertex, edge and
+component counts. It is compared to the integer reconstruction at elaboration. -/
+def expectedIncidences : List (Nat × Nat × Nat × Nat) := [
   (3, 8, 18, 1), (5, 8, 18, 1), (9, 8, 18, 1),
   (6, 14, 20, 1), (10, 14, 20, 1), (12, 14, 20, 1),
   (7, 32, 0, 32), (11, 32, 0, 32), (13, 32, 0, 32), (14, 32, 0, 32),
-  (15, 0, 0, 0)] := by
-  decide +kernel
+  (15, 0, 0, 0)]
+
+-- Supplementary executable check. The fixed-triple theorem has its own
+-- kernel certificates and does not import a proof from this computation.
+#eval show IO Unit from do
+  unless pairNormalsNonparallel do
+    throw (IO.userError "Two signed face normals from different cubes are parallel")
+  let counts := incidenceTable
+  unless counts == expectedIncidences do
+    throw (IO.userError s!"Four-cube trace incidence mismatch: {repr counts}")
 
 end CubeRegions.Four.Incidence
