@@ -1,6 +1,6 @@
 # Regions enclosed by cube surfaces
 
-[![Lean CI](https://github.com/vltanh/lean4-three-cube/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/vltanh/lean4-three-cube/actions/workflows/lean_action_ci.yml)
+[![Lean CI](https://github.com/vltanh/lean4-cube-regions/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/vltanh/lean4-cube-regions/actions/workflows/lean_action_ci.yml)
 
 The surfaces of three Euclidean cubes enclose at most **67 bounded regions**. The cubes may have independent centers, orientations and positive side lengths. The Escher compound attains the bound. A region is a connected component of the complement of the union of the surfaces.
 

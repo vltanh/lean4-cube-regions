@@ -18,11 +18,11 @@ sources:
   - title: An elementary proof of the three-cube maximum
     type: original-proof
     relationship: other
-    location: https://github.com/vltanh/lean4-three-cube/blob/8db86943923fc70766f7cdeca5eed82608541b8d/paper/elementary-proof.md
+    location: https://github.com/vltanh/lean4-cube-regions/blob/8db86943923fc70766f7cdeca5eed82608541b8d/paper/elementary-proof.md
   - title: The maximum number of regions enclosed by three cubes
     type: research note
     relationship: background
-    location: https://github.com/vltanh/lean4-three-cube/blob/8db86943923fc70766f7cdeca5eed82608541b8d/paper/three-cube.pdf
+    location: https://github.com/vltanh/lean4-cube-regions/blob/8db86943923fc70766f7cdeca5eed82608541b8d/paper/three-cube.pdf
     note: Describes the Escher witnesses and a homological proof for convex polytopes.
   - title: Problem 36 of the Mega Test
     authors: [Ronald K. Hoeflin]
