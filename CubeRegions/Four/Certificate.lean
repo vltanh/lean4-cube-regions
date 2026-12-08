@@ -65,7 +65,7 @@ def Row.addMultiple (s r : Row) (c : Int) : Row :=
 side and nonpositive right-hand side. The support is checked at each use. -/
 def circuitOK (i : Nat) : Bool :=
   let c := circuitAt i
-  let total := c.foldl (fun s term => s.addMultiple (oriented term.1) (Int.ofNat term.2))
+  let total := c.foldl (fun (s : Row) term => s.addMultiple (oriented term.1) (Int.ofNat term.2))
     (⟨0, 0, 0, 0⟩ : Row)
   !c.isEmpty && (c.all fun term => decide (term.1 < 48) && decide (0 < term.2)) &&
     total.x == 0 && total.y == 0 && total.z == 0 && decide (total.offset ≤ 0)

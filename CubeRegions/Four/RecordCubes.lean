@@ -24,7 +24,7 @@ def denominator : Fin 4 → ℤ := ![1, 38, 19, 19]
 theorem face_agrees (i : Fin 4) (j : Fin 3) :
     Certificate.faces[6*i.val + 2*j.val]?.getD default =
       ⟨axes i j 0, axes i j 1, axes i j 2, denominator i⟩ := by
-  fin_cases i <;> fin_cases j <;> decide +kernel
+  fin_cases i <;> fin_cases j <;> rfl
 
 def numerator (i : Fin 4) (j : Fin 3) (x : Point) : ℝ :=
   (axes i j 0 : ℝ) * x 0 + (axes i j 1 : ℝ) * x 1 + (axes i j 2 : ℝ) * x 2

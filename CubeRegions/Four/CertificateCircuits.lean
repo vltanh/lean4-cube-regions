@@ -28,7 +28,7 @@ def faces : Array Row := #[
 
 def circuitCount : Nat := 505
 
-private def circuitBlock0 : Array Circuit := #[
+def circuitBlock0 : Array Circuit := #[
   [(10, 12), (25, 1), (37, 1)],
   [(0, 60), (17, 1), (25, 2)],
   [(2, 114), (6, 10), (13, 3), (37, 10)],
@@ -62,7 +62,7 @@ private def circuitBlock0 : Array Circuit := #[
   [(0, 95), (4, 38), (25, 5), (35, 2)],
   [(0, 114), (4, 10), (15, 3), (39, 10)]]
 
-private def circuitBlock1 : Array Circuit := #[
+def circuitBlock1 : Array Circuit := #[
   [(4, 40), (19, 1), (39, 2)],
   [(0, 57), (4, 95), (39, 5), (43, 3)],
   [(0, 95), (4, 38), (39, 5), (47, 2)],
@@ -96,7 +96,7 @@ private def circuitBlock1 : Array Circuit := #[
   [(0, 38), (10, 95), (43, 2), (47, 5)],
   [(2, 93), (6, 5), (27, 5), (43, 3)]]
 
-private def circuitBlock2 : Array Circuit := #[
+def circuitBlock2 : Array Circuit := #[
   [(0, 114), (6, 10), (17, 5), (43, 6)],
   [(2, 38), (4, 33), (23, 1), (43, 3)],
   [(10, 20), (29, 1), (43, 1)],
@@ -130,7 +130,7 @@ private def circuitBlock2 : Array Circuit := #[
   [(0, 20), (6, 12), (35, 1), (47, 1)],
   [(1, 456), (14, 12), (16, 1), (37, 38)]]
 
-private def circuitBlock3 : Array Circuit := #[
+def circuitBlock3 : Array Circuit := #[
   [(3, 60), (18, 1), (25, 2)],
   [(5, 40), (18, 1), (37, 2)],
   [(7, 1900), (14, 30), (16, 31), (25, 38)],
@@ -164,7 +164,7 @@ private def circuitBlock3 : Array Circuit := #[
   [(7, 40), (16, 1), (39, 2)],
   [(9, 760), (12, 20), (16, 11), (25, 38)]]
 
-private def circuitBlock4 : Array Circuit := #[
+def circuitBlock4 : Array Circuit := #[
   [(3, 456), (12, 12), (18, 1), (39, 38)],
   [(5, 1900), (12, 30), (18, 31), (27, 38)],
   [(11, 12), (27, 1), (39, 1)],
@@ -198,7 +198,7 @@ private def circuitBlock4 : Array Circuit := #[
   [(9, 456), (12, 11), (18, 12), (43, 38)],
   [(9, 20), (29, 1), (43, 1)]]
 
-private def circuitBlock5 : Array Circuit := #[
+def circuitBlock5 : Array Circuit := #[
   [(14, 31), (20, 30), (29, 95), (43, 57)],
   [(12, 89), (18, 180), (31, 322), (33, 240)],
   [(12, 161), (18, 300), (43, 578), (45, 360)],
@@ -232,7 +232,7 @@ private def circuitBlock5 : Array Circuit := #[
   [(4, 40), (12, 31), (31, 38), (39, 40)],
   [(6, 550), (16, 10), (29, 19), (41, 31)]]
 
-private def circuitBlock6 : Array Circuit := #[
+def circuitBlock6 : Array Circuit := #[
   [(2, 2), (6, 33), (33, 2), (41, 3)],
   [(4, 550), (18, 10), (31, 19), (43, 31)],
   [(2, 660), (22, 31), (27, 60), (45, 38)],
@@ -266,7 +266,7 @@ private def circuitBlock6 : Array Circuit := #[
   [(1, 5291), (21, 5), (28, 186), (37, 285)],
   [(3, 40), (21, 1), (32, 2)]]
 
-private def circuitBlock7 : Array Circuit := #[
+def circuitBlock7 : Array Circuit := #[
   [(5, 496), (21, 11), (32, 38), (37, 40)],
   [(7, 3059), (21, 57), (24, 10), (28, 165)],
   [(21, 5491), (28, 7440), (32, 10582), (37, 11400)],
@@ -300,7 +300,7 @@ private def circuitBlock7 : Array Circuit := #[
   [(3, 5291), (23, 5), (30, 186), (39, 285)],
   [(7, 496), (23, 11), (34, 38), (39, 40)]]
 
-private def circuitBlock8 : Array Circuit := #[
+def circuitBlock8 : Array Circuit := #[
   [(23, 5491), (30, 7440), (34, 10582), (39, 11400)],
   [(1, 40), (13, 11), (34, 40), (41, 38)],
   [(5, 950), (24, 20), (30, 31), (41, 19)],
@@ -334,7 +334,7 @@ private def circuitBlock8 : Array Circuit := #[
   [(5, 38), (11, 57), (24, 2), (32, 3)],
   [(23, 2850), (26, 3720), (30, 3259), (43, 3059)]]
 
-private def circuitBlock9 : Array Circuit := #[
+def circuitBlock9 : Array Circuit := #[
   [(7, 3259), (23, 93), (26, 190), (43, 165)],
   [(1, 950), (24, 30), (34, 31), (45, 19)],
   [(5, 396), (13, 1), (30, 38), (45, 24)],
@@ -368,7 +368,7 @@ private def circuitBlock9 : Array Circuit := #[
   [(8, 660), (13, 19), (30, 62), (45, 60)],
   [(10, 660), (15, 19), (28, 62), (47, 60)]]
 
-private def circuitBlock10 : Array Circuit := #[
+def circuitBlock10 : Array Circuit := #[
   [(14, 19), (26, 38), (37, 62), (41, 22)],
   [(11, 3259), (14, 95), (32, 165), (37, 186)],
   [(12, 19), (24, 38), (39, 62), (43, 22)],
@@ -402,7 +402,7 @@ private def circuitBlock10 : Array Circuit := #[
   [(3, 342), (25, 19), (38, 1), (42, 12)],
   [(19, 57), (25, 76), (38, 10), (42, 120)]]
 
-private def circuitBlock11 : Array Circuit := #[
+def circuitBlock11 : Array Circuit := #[
   [(7, 40), (19, 1), (36, 2)],
   [(11, 40), (19, 19), (25, 22), (42, 40)],
   [(1, 57), (5, 95), (38, 5), (42, 3)],
@@ -436,7 +436,7 @@ private def circuitBlock11 : Array Circuit := #[
   [(27, 5), (33, 2), (36, 5), (44, 2)],
   [(5, 152), (27, 19), (36, 11), (44, 12)]]
 
-private def circuitBlock12 : Array Circuit := #[
+def circuitBlock12 : Array Circuit := #[
   [(9, 1116), (19, 19), (27, 2), (44, 60)],
   [(1, 660), (21, 31), (27, 60), (46, 38)],
   [(3, 20), (21, 10), (27, 31), (36, 19)],
@@ -470,7 +470,7 @@ private def circuitBlock12 : Array Circuit := #[
   [(3, 5291), (23, 5), (29, 186), (36, 285)],
   [(23, 2850), (29, 5491), (36, 3720), (40, 5291)]]
 
-private def circuitBlock13 : Array Circuit := #[
+def circuitBlock13 : Array Circuit := #[
   [(11, 10582), (23, 285), (29, 20), (36, 372)],
   [(5, 38), (9, 57), (38, 2), (44, 3)],
   [(11, 20), (31, 1), (42, 1)],
@@ -504,7 +504,7 @@ private def circuitBlock13 : Array Circuit := #[
   [(1, 50), (17, 15), (33, 31), (46, 19)],
   [(3, 1100), (17, 31), (33, 40), (36, 38)]]
 
-private def circuitBlock14 : Array Circuit := #[
+def circuitBlock14 : Array Circuit := #[
   [(1, 3782), (19, 165), (33, 20), (42, 228)],
   [(3, 57), (11, 38), (36, 3), (42, 2)],
   [(19, 289), (21, 120), (36, 178), (42, 600)],
@@ -538,7 +538,7 @@ private def circuitBlock14 : Array Circuit := #[
   [(6, 330), (15, 15), (27, 19), (36, 31)],
   [(2, 16), (21, 11), (29, 24), (46, 38)]]
 
-private def circuitBlock15 : Array Circuit := #[
+def circuitBlock15 : Array Circuit := #[
   [(0, 16), (23, 11), (31, 24), (44, 38)],
   [(10, 1100), (21, 19), (33, 62), (42, 40)],
   [(8, 1100), (23, 19), (35, 62), (40, 40)],
