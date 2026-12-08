@@ -9,7 +9,7 @@ overlapping or coincident surfaces need no convention about multiplicity. -/
 @[expose] public section
 
 -- BEGIN SHARED DEFINITIONS
-namespace ThreeCube
+namespace CubeRegions
 
 noncomputable section
 
@@ -51,10 +51,10 @@ noncomputable def body (i : Fin 3) : Set Point :=
 
 end Escher
 end
-end ThreeCube
+end CubeRegions
 -- END SHARED DEFINITIONS
 
-namespace ThreeCube.Palomar
+namespace CubeRegions.Palomar
 
 /-- The three specified cubes enclose exactly 67 bounded regions. -/
 theorem escher_region_count :
@@ -67,4 +67,4 @@ theorem three_cube_maximum :
       n = Cardinal.mk (BoundedRegion (surfaces A.carrier B.carrier C.carrier))} 67 := by
   sorry
 
-end ThreeCube.Palomar
+end CubeRegions.Palomar

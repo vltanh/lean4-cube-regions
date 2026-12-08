@@ -1,6 +1,6 @@
 module
 
-public import ThreeCube.Three.Polytope.PairContact
+public import CubeRegions.Three.Polytope.PairContact
 
 /-! The linear algebra used in the two Mayer–Vietoris estimates. All maps on
 the left are induced by the inclusions of the actual spaces. The topological
@@ -8,7 +8,7 @@ construction supplies the connecting map and exactness at the union. -/
 
 @[expose] public section
 
-namespace ThreeCube
+namespace CubeRegions
 
 noncomputable section
 
@@ -108,4 +108,4 @@ theorem MVFragment.rank_one {S T : Set Point} [Finite (ConnectedComponents ↥(S
   rwa [componentAugmentation_finrank] at h
 
 end
-end ThreeCube
+end CubeRegions

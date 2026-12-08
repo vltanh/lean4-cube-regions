@@ -1,13 +1,13 @@
 module
 
-public import ThreeCube.Three.Escher.Sharpness
+public import CubeRegions.Three.Escher.Sharpness
 
 /-! Reconstruction of an Escher witness from its axis, diagonal and
 coordinate-sign masks. All computations are finite integer comparisons. -/
 
 @[expose] public section
 
-namespace ThreeCube.Escher
+namespace CubeRegions.Escher
 
 abbrev Mask := Bool × Bool × Bool
 
@@ -47,4 +47,4 @@ theorem witness_for_masks (a d n : Mask) (hl : legalMasks a d) :
     ∃ w : Witness, ∀ i f, code w i f = aboveMask a d n i f :=
   ⟨ofMasks a d n, mask_certificate a d hl n⟩
 
-end ThreeCube.Escher
+end CubeRegions.Escher

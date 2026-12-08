@@ -1,13 +1,13 @@
 module
 
-public import ThreeCube.Three.Escher.Sharpness
+public import CubeRegions.Three.Escher.Sharpness
 
 /-! A point outside all three concentric solids can move radially to infinity
 without meeting any of their surfaces. -/
 
 @[expose] public section
 
-namespace ThreeCube.Escher
+namespace CubeRegions.Escher
 
 noncomputable section
 
@@ -62,4 +62,4 @@ theorem region_meets_open (D : BoundedRegion walls) :
   exact exterior_component_unbounded outside (he ▸ hb)
 
 end
-end ThreeCube.Escher
+end CubeRegions.Escher

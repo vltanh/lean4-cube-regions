@@ -1,6 +1,6 @@
 module
 
-public import ThreeCube.Defs
+public import CubeRegions.Defs
 
 /-!
 # The Escher lower bound
@@ -14,7 +14,7 @@ face signs. Finite arithmetic distinguishes the sixty-seven witnesses.
 
 @[expose] public section
 
-namespace ThreeCube.Escher
+namespace CubeRegions.Escher
 
 open Set
 
@@ -348,4 +348,4 @@ theorem lower_bound :
     (67 : Cardinal) = Cardinal.mk Witness := by simp [Cardinal.mk_fintype, witness_count]
     _ ≤ Cardinal.mk (BoundedRegion walls) := Cardinal.mk_le_of_injective region_injective
 
-end ThreeCube.Escher
+end CubeRegions.Escher

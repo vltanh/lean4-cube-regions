@@ -1,6 +1,6 @@
 module
 
-public import ThreeCube.Common.Polyhedron
+public import CubeRegions.Common.Polyhedron
 
 /-! A homology-free upper bound and finiteness proof for arbitrary triples of
 six-halfspace solids. A point outside all solids admits a common escaping ray.
@@ -9,7 +9,7 @@ halfspace at each solid. There are 127 such choices; each describes a convex set
 
 @[expose] public section
 
-namespace ThreeCube
+namespace CubeRegions
 
 noncomputable section
 
@@ -185,4 +185,4 @@ theorem finite_boundedRegions (A B C : Polyhedron) :
 
 end ConvexCover
 end
-end ThreeCube
+end CubeRegions

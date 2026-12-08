@@ -16,7 +16,7 @@ def shared_definitions(path: str) -> str:
 
 
 if __name__ == "__main__":
-    library = shared_definitions("ThreeCube/Defs.lean")
+    library = shared_definitions("CubeRegions/Defs.lean")
     challenge = shared_definitions("Palomar/Three/Challenge.lean")
     if library != challenge:
-        raise SystemExit("Shared definitions differ between ThreeCube/Defs.lean and the Challenge")
+        raise SystemExit("Shared definitions differ between CubeRegions/Defs.lean and the Challenge")

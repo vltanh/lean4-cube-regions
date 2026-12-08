@@ -7,7 +7,7 @@ public import Mathlib
 @[expose] public section
 
 -- BEGIN SHARED DEFINITIONS
-namespace ThreeCube
+namespace CubeRegions
 
 noncomputable section
 
@@ -49,5 +49,5 @@ noncomputable def body (i : Fin 3) : Set Point :=
 
 end Escher
 end
-end ThreeCube
+end CubeRegions
 -- END SHARED DEFINITIONS

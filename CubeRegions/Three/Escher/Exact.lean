@@ -1,8 +1,8 @@
 module
 
-public import ThreeCube.Three.Escher.EscherCube
-public import ThreeCube.Three.Escher.WitnessMasks
-public import ThreeCube.Three.Escher.Exterior
+public import CubeRegions.Three.Escher.EscherCube
+public import CubeRegions.Three.Escher.WitnessMasks
+public import CubeRegions.Three.Escher.Exterior
 
 /-! Exact region count for the specified Escher configuration. Strict supporting
 halfspaces give convex chambers. For a point inside at least one cube, the
@@ -11,7 +11,7 @@ The mask decoder identifies a rational witness in it. -/
 
 @[expose] public section
 
-namespace ThreeCube.Escher
+namespace CubeRegions.Escher
 
 open Set
 
@@ -187,4 +187,4 @@ theorem body_region_count : Cardinal.mk (BoundedRegion (surfaces (body 0) (body 
   simpa only [cube_carrier] using attains
 
 end
-end ThreeCube.Escher
+end CubeRegions.Escher

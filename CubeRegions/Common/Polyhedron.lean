@@ -1,13 +1,13 @@
 module
 
-public import ThreeCube.Defs
+public import CubeRegions.Defs
 public import Mathlib
 
 /-! Finite halfspace descriptions, closed solids, facets and their supporting planes. -/
 
 @[expose] public section
 
-namespace ThreeCube
+namespace CubeRegions
 
 noncomputable section
 
@@ -145,4 +145,4 @@ theorem facet_subset_frontier (P : Polyhedron) (i : Fin 6) :
 end Polyhedron
 
 end
-end ThreeCube
+end CubeRegions

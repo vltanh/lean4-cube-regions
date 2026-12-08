@@ -9,7 +9,7 @@ its own center, orientation and positive side length.
 ## Definitions
 
 The objects in the theorem statements are defined in
-[`ThreeCube/Defs.lean`](ThreeCube/Defs.lean).
+[`CubeRegions/Defs.lean`](CubeRegions/Defs.lean).
 
 ### Cubes
 
@@ -63,9 +63,9 @@ noncomputable def Escher.body (i : Fin 3) : Set Point :=
 
 ## Results
 
-`ThreeCube.three_cube_maximum` gives a universal upper bound and asserts
-that some triple attains it. `ThreeCube.Escher.body_region_count` computes
-the count for the explicit Escher solids. [Maximum](ThreeCube/Three/Maximum.lean) · [Escher count](ThreeCube/Three/Escher/Exact.lean)
+`CubeRegions.three_cube_maximum` gives a universal upper bound and asserts
+that some triple attains it. `CubeRegions.Escher.body_region_count` computes
+the count for the explicit Escher solids. [Maximum](CubeRegions/Three/Maximum.lean) · [Escher count](CubeRegions/Three/Escher/Exact.lean)
 
 ```lean
 theorem three_cube_maximum :
@@ -80,22 +80,22 @@ The companion manuscript treats triples of convex polytopes with at most
 six facets each. The supplementary Lean theorem for that statement takes
 the Alexander duality identifications and the relevant Mayer-Vietoris
 sequence fragments as hypotheses in `PolyhedralTopology`.
-[Manuscript](docs/Three/paper/three-cube.pdf) · [Polytope bound](ThreeCube/Three/Polytope/RegionBound.lean)
+[Manuscript](docs/Three/paper/three-cube.pdf) · [Polytope bound](CubeRegions/Three/Polytope/RegionBound.lean)
 
 ## Proof outline
 
 - A region has a fixed pattern of membership in the cube interiors. A point
   outside all three solids has a ray to infinity. Each pattern inside exactly
   two cubes contributes at most six regions, and the common interior
-  contributes at most one. [Region assembly](ThreeCube/Three/UpperBound/RegionAssembly.lean)
+  contributes at most one. [Region assembly](CubeRegions/Three/UpperBound/RegionAssembly.lean)
 - Inside one cube and outside the other two, each component reaches an edge of
   a closed test box in the cube's frame. Free corners and gaps between the
   obstacles represent the components. A forest for each obstacle accounts for
   corners that represent the same component and gives at most 16 regions for
-  each single-interior pattern. [Single-interior count](ThreeCube/Three/UpperBound/SingleCount.lean) · [Passage to the open cube](ThreeCube/Three/UpperBound/Transport.lean)
+  each single-interior pattern. [Single-interior count](CubeRegions/Three/UpperBound/SingleCount.lean) · [Passage to the open cube](CubeRegions/Three/UpperBound/Transport.lean)
 - In the Escher compound, rational witnesses have distinct supporting-plane
   signs. Every feasible sign pattern inside at least one cube belongs to a
-  convex chamber containing a witness. [Rational witnesses](ThreeCube/Three/Escher/Sharpness.lean) · [Exact count](ThreeCube/Three/Escher/Exact.lean)
+  convex chamber containing a witness. [Rational witnesses](CubeRegions/Three/Escher/Sharpness.lean) · [Exact count](CubeRegions/Three/Escher/Exact.lean)
 
 [Elementary proof](docs/Three/paper/elementary-proof.md)
 
@@ -112,8 +112,8 @@ homological approach used in the companion manuscript.
 ## Layout
 
 ```text
-ThreeCube.lean               library entry point
-ThreeCube/
+CubeRegions.lean               library entry point
+CubeRegions/
 ├── Defs.lean                cubes, bounded regions and the Escher solids
 ├── Common/                  halfspaces, polyhedra and cube coordinates
 └── Three/
@@ -146,7 +146,7 @@ Linux with `bwrap` and checks the statements and proof replay.
 
 ## Palomar registry
 
-The Challenge imports Mathlib, copies the definitions in `ThreeCube/Defs.lean`
+The Challenge imports Mathlib, copies the definitions in `CubeRegions/Defs.lean`
 and gives the statements with `sorry` proofs. The Solution proves those
 statements from the library. The Comparator configuration pairs the modules,
 and the metadata records the scope and provenance of the three-cube case.

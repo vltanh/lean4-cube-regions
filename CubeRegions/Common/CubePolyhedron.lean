@@ -1,13 +1,13 @@
 module
 
-public import ThreeCube.Defs
-public import ThreeCube.Common.Polyhedron
+public import CubeRegions.Defs
+public import CubeRegions.Common.Polyhedron
 
 /-! The six supporting halfspaces of an arbitrary Euclidean cube. -/
 
 @[expose] public section
 
-namespace ThreeCube.Cube
+namespace CubeRegions.Cube
 noncomputable section
 open Set
 
@@ -85,4 +85,4 @@ theorem interior_nonempty (Q : Cube) : (interior Q.carrier).Nonempty := by
   Q.sixSides_carrier
 
 end
-end ThreeCube.Cube
+end CubeRegions.Cube

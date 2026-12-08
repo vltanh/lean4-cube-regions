@@ -16,7 +16,7 @@ jobs:
       - uses: leanprover/lean-action@v1
       - name: Check audit coverage
         run: |
-          diff <(git ls-files 'ThreeCube.lean' 'ThreeCube/*.lean' 'Palomar/*/Solution.lean' |
+          diff <(git ls-files 'CubeRegions.lean' 'CubeRegions/*.lean' 'Palomar/*/Solution.lean' |
             sed 's/\.lean$//; s#/#.#g' | sort) \
             <(sed -n 's/^import all //p' scripts/Audit.lean | sort)
       - name: Audit axioms

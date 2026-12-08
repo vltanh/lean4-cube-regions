@@ -1,6 +1,6 @@
 module
 
-public import ThreeCube.Common.BoxGeometry
+public import CubeRegions.Common.BoxGeometry
 
 /-! A finite forest connecting corners of a box outside a six-halfspace
 obstacle. A corner chooses its first violated halfspace and flips an
@@ -10,7 +10,7 @@ and decreases the Hamming distance to its maximizing corner. -/
 
 @[expose] public section
 
-namespace ThreeCube.Elementary
+namespace CubeRegions.Elementary
 
 open Set
 
@@ -229,4 +229,4 @@ theorem ObstacleForest.endpoint_mem {r : ℝ} {p : Fin 6 → Halfspace} (F : Obs
   exact mem_obstacleVertices.mpr ⟨i, hi b⟩
 
 end
-end ThreeCube.Elementary
+end CubeRegions.Elementary

@@ -1,13 +1,13 @@
 module
 
-public import ThreeCube.Defs
-public import ThreeCube.Three.Escher.Sharpness
+public import CubeRegions.Defs
+public import CubeRegions.Three.Escher.Sharpness
 
 /-! The geometric witnesses as genuine Euclidean cubes. -/
 
 @[expose] public section
 
-namespace ThreeCube
+namespace CubeRegions
 noncomputable section
 
 namespace Escher
@@ -121,4 +121,4 @@ theorem three_cube_lower_bound :
   ⟨Escher.cube 0, Escher.cube 1, Escher.cube 2, Escher.cube_lower_bound⟩
 
 end
-end ThreeCube
+end CubeRegions

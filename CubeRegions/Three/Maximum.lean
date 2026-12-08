@@ -1,13 +1,13 @@
 module
 
-public import ThreeCube.Common.CubePolyhedron
-public import ThreeCube.Three.UpperBound.RegionAssembly
-public import ThreeCube.Three.UpperBound.Transport
-public import ThreeCube.Three.Escher.Exact
+public import CubeRegions.Common.CubePolyhedron
+public import CubeRegions.Three.UpperBound.RegionAssembly
+public import CubeRegions.Three.UpperBound.Transport
+public import CubeRegions.Three.Escher.Exact
 
 @[expose] public section
 
-namespace ThreeCube
+namespace CubeRegions
 
 noncomputable section
 
@@ -35,4 +35,4 @@ theorem three_cube_maximum :
     exact cube_upper_bound A B C
 
 end
-end ThreeCube
+end CubeRegions

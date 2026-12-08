@@ -1,6 +1,6 @@
 module
 
-public import ThreeCube.Common.Polyhedron
+public import CubeRegions.Common.Polyhedron
 
 /-! The touching and disjoint cases of the pair calculation. Positive-degree
 singular homology of a convex set vanishes. If interiors are disjoint, the
@@ -8,7 +8,7 @@ common boundary is the convex intersection of the two solids. -/
 
 @[expose] public section
 
-namespace ThreeCube
+namespace CubeRegions
 
 noncomputable section
 
@@ -93,4 +93,4 @@ theorem pair_alexander_of_disjoint_interiors (A B : Polyhedron)
   exact betti_convex_succ _ (A.convex_carrier.inter B.convex_carrier) 0
 
 end
-end ThreeCube
+end CubeRegions

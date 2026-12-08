@@ -1,6 +1,6 @@
 module
 
-public import ThreeCube.Common.Polyhedron
+public import CubeRegions.Common.Polyhedron
 
 /-! A single compact solid has exactly one bounded complementary region.
 An exterior point violates a supporting halfspace. Its entire open violated
@@ -9,7 +9,7 @@ interval. This argument also works for redundant constraints. -/
 
 @[expose] public section
 
-namespace ThreeCube
+namespace CubeRegions
 
 open Set
 
@@ -109,4 +109,4 @@ theorem boundedRegion_frontier_card (P : Polyhedron) :
 
 end Polyhedron
 end
-end ThreeCube
+end CubeRegions

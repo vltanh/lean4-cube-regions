@@ -1,6 +1,6 @@
 module
 
-public import ThreeCube.Three.UpperBound.ConvexCoverBound
+public import CubeRegions.Three.UpperBound.ConvexCoverBound
 
 /-! Counts the bounded regions by the membership of one point in the three
 interiors. Each component with exactly one membership is covered by one
@@ -9,7 +9,7 @@ covered by eighteen open convex patches and the common interior. -/
 
 @[expose] public section
 
-namespace ThreeCube.Elementary
+namespace CubeRegions.Elementary
 
 noncomputable section
 
@@ -185,4 +185,4 @@ theorem regions_le_of_single_bounds (A B C : Polyhedron)
   fin_cases i <;> first | exact ha | exact hb | exact hc
 
 end
-end ThreeCube.Elementary
+end CubeRegions.Elementary

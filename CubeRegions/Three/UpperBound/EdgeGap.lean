@@ -1,6 +1,6 @@
 module
 
-public import ThreeCube.Common.BoxGeometry
+public import CubeRegions.Common.BoxGeometry
 
 /-! Removing two intervals from a closed edge leaves at most one component
 which reaches neither endpoint. The lemmas retain the endpoint and interval
@@ -8,7 +8,7 @@ information needed by the count. -/
 
 @[expose] public section
 
-namespace ThreeCube.Elementary
+namespace CubeRegions.Elementary
 
 open Set
 
@@ -62,4 +62,4 @@ theorem Middle.no_common_endpoint {P Q : Set ℝ} (hp : OrdConnected P) (hq : Or
     · exact h.outside (Or.inl (hp.out' hzP hP ⟨hz.2,h.within.2⟩))
     · exact h.outside (Or.inr (hq.out' hzQ hQ ⟨hz.2,h.within.2⟩))
 
-end ThreeCube.Elementary
+end CubeRegions.Elementary

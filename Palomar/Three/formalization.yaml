@@ -78,15 +78,15 @@ review:
   reviewers: []
   notes: Lean compilation, an axiom audit and local Comparator replay check the compared theorems.
 alignment:
-  namespace: ThreeCube.Palomar
+  namespace: CubeRegions.Palomar
   statements:
     - source: An elementary proof of the three-cube maximum, main theorem
-      lean: ThreeCube.Palomar.three_cube_maximum
+      lean: CubeRegions.Palomar.three_cube_maximum
       module: Palomar.Three.Solution
       status: proved
       note: IsGreatest expresses both attainment and the universal upper bound.
     - source: The maximum number of regions enclosed by three cubes, Section 3
-      lean: ThreeCube.Palomar.escher_region_count
+      lean: CubeRegions.Palomar.escher_region_count
       module: Palomar.Three.Solution
       status: proved
       note: Counts bounded connected components of the complement of the cube boundaries.

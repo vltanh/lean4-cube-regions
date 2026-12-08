@@ -1,14 +1,14 @@
 module
 
-public import ThreeCube.Common.Polyhedron
-public import ThreeCube.Common.SeparatingHeight
+public import CubeRegions.Common.Polyhedron
+public import CubeRegions.Common.SeparatingHeight
 
 /-! Count the vertices by extremal supporting-plane slots and use them to
 bound the number of components of the triple boundary. -/
 
 @[expose] public section
 
-namespace ThreeCube
+namespace CubeRegions
 
 noncomputable section
 open Set
@@ -413,4 +413,4 @@ theorem tripleBoundary_component_bound (A B C : Polyhedron) :
     _ ≤ 32 := commonSolid_vertex_bound A B C
 
 end
-end ThreeCube
+end CubeRegions

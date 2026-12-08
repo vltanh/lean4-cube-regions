@@ -1,15 +1,15 @@
 module
 
-public import ThreeCube.Common.SingleBoundary
-public import ThreeCube.Three.Polytope.MayerVietorisRank
-public import ThreeCube.Three.Polytope.UpperGeometry
+public import CubeRegions.Common.SingleBoundary
+public import CubeRegions.Three.Polytope.MayerVietorisRank
+public import CubeRegions.Three.Polytope.UpperGeometry
 
 /-! The homological bound for triples of polytopes with up to six facets, assuming
 Alexander duality identifications and the relevant exact sequence fragments. -/
 
 @[expose] public section
 
-namespace ThreeCube
+namespace CubeRegions
 
 noncomputable section
 
@@ -203,4 +203,4 @@ theorem polyhedra_upper_bound_of_topology (top : PolyhedralTopology) (A B C : Po
 
 end
 
-end ThreeCube
+end CubeRegions

@@ -1,13 +1,13 @@
 module
 
-public import ThreeCube.Defs
+public import CubeRegions.Defs
 public import Mathlib.Algebra.Module.Submodule.Union
 
 /-! A linear height separating the vertices of a finite configuration. -/
 
 @[expose] public section
 
-namespace ThreeCube
+namespace CubeRegions
 
 /-- Choose one dual vector avoiding the annihilator of every nonzero difference. -/
 theorem exists_separating_height (V : Finset Point) :
@@ -32,4 +32,4 @@ theorem exists_separating_height_of_finite {X : Set Point} (hX : X.Finite) :
   classical
   simpa only [Set.Finite.coe_toFinset] using exists_separating_height hX.toFinset
 
-end ThreeCube
+end CubeRegions

@@ -1,9 +1,9 @@
 module
 
-public import ThreeCube.Three.UpperBound.Count
-public import ThreeCube.Three.UpperBound.EdgeGap
-public import ThreeCube.Three.UpperBound.EdgeReach
-public import ThreeCube.Three.UpperBound.Forest
+public import CubeRegions.Three.UpperBound.Count
+public import CubeRegions.Three.UpperBound.EdgeGap
+public import CubeRegions.Three.UpperBound.EdgeReach
+public import CubeRegions.Three.UpperBound.Forest
 
 /-! A closed cube minus two six-halfspace solids has at most sixteen
 components. Each component contains a free vertex or the middle gap on an
@@ -12,7 +12,7 @@ and for edges on which a middle gap is impossible. -/
 
 @[expose] public section
 
-namespace ThreeCube.Elementary
+namespace CubeRegions.Elementary
 
 noncomputable section
 open Set
@@ -219,4 +219,4 @@ theorem closed_box_single_count (r : ℝ) (hr : 0 < r) (p q : Fin 6 → Halfspac
     _ ≤ 16 := by exact_mod_cast labels_bound hr p q
 
 end
-end ThreeCube.Elementary
+end CubeRegions.Elementary

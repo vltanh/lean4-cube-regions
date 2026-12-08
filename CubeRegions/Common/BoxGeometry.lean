@@ -1,12 +1,12 @@
 module
 
-public import ThreeCube.Common.Polyhedron
+public import CubeRegions.Common.Polyhedron
 
 /-! Local coordinates, vertices and closed edges of a box in three-space. -/
 
 @[expose] public section
 
-namespace ThreeCube.Elementary
+namespace CubeRegions.Elementary
 
 abbrev Corner := Fin 3 → Bool
 abbrev Edge := Fin 3 × Bool × Bool
@@ -103,4 +103,4 @@ theorem exists_edge_of_saturated {r : ℝ} (x : Point) (i : Fin 3)
   fin_cases i <;> fin_cases j <;> first | rfl | (apply val; decide)
 
 end
-end ThreeCube.Elementary
+end CubeRegions.Elementary

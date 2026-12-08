@@ -1,7 +1,7 @@
 module
 
-public import ThreeCube.Three.UpperBound.SingleCount
-public import ThreeCube.Common.CubePolyhedron
+public import CubeRegions.Three.UpperBound.SingleCount
+public import CubeRegions.Common.CubePolyhedron
 
 /-! Pass from closed, axis-aligned test boxes to the interior of an arbitrary
 Euclidean cube, while carrying both six-halfspace obstacles along in the same
@@ -9,7 +9,7 @@ coordinates. Only a common box for seventeen representatives is needed. -/
 
 @[expose] public section
 
-namespace ThreeCube.Elementary
+namespace CubeRegions.Elementary
 
 open Set
 
@@ -145,4 +145,4 @@ theorem cube_single_count (A B C : Cube) :
     (open_box_single_count A.halfSide A.halfSide_pos (pullCube A B) (pullCube A C))
 
 end
-end ThreeCube.Elementary
+end CubeRegions.Elementary

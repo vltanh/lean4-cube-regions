@@ -8,7 +8,7 @@ the geometric information needed about vertices, forest edges and middle gaps. -
 
 @[expose] public section
 
-namespace ThreeCube.Elementary
+namespace CubeRegions.Elementary
 
 variable {V E R : Type*} [DecidableEq V] [DecidableEq E] [DecidableEq R]
 
@@ -94,4 +94,4 @@ theorem cube_component_count
   have hu := Finset.card_union_le ((VB ∩ VC).image vertexLabel) (M.image middleLabel)
   omega
 
-end ThreeCube.Elementary
+end CubeRegions.Elementary

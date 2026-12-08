@@ -1,6 +1,6 @@
 module
 
-public import ThreeCube.Common.BoxGeometry
+public import CubeRegions.Common.BoxGeometry
 
 /-! Two inequalities on a three-dimensional box can be improved simultaneously
 at an edge. Clip by the first inequality and maximize the second. An extreme
@@ -8,7 +8,7 @@ point of the maximizer face cannot have two free coordinates. -/
 
 @[expose] public section
 
-namespace ThreeCube.Elementary
+namespace CubeRegions.Elementary
 
 noncomputable section
 
@@ -117,4 +117,4 @@ theorem exists_edgePoint_inequalities {r : ℝ} (_hr : 0 < r) (x : Point)
   exact ⟨hyM.1.2,hyM.2 x hxK⟩
 
 end
-end ThreeCube.Elementary
+end CubeRegions.Elementary
