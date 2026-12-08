@@ -12,12 +12,16 @@ import all CubeRegions.Defs
 import all CubeRegions.Four.BaseRanks
 import all CubeRegions.Four.Certificate
 import all CubeRegions.Four.CertificateCircuits
+import all CubeRegions.Four.CertificateLabels
+import all CubeRegions.Four.CertificatePairs
 import all CubeRegions.Four.CertificatePatches
 import all CubeRegions.Four.CertificateSound
 import all CubeRegions.Four.CertificateTypes
 import all CubeRegions.Four.ComponentCount
+import all CubeRegions.Four.FixedTriple
 import all CubeRegions.Four.Incidence
 import all CubeRegions.Four.PatchCover
+import all CubeRegions.Four.RecordCover
 import all CubeRegions.Four.RecordCubes
 import all CubeRegions.Four.Upper
 import all CubeRegions.Three.Escher.EscherCube
