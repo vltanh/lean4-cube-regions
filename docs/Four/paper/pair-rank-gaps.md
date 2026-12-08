@@ -1,6 +1,6 @@
 # Gaps in the possible pair ranks
 
-For arbitrary Euclidean cubes the rank $b_1(\partial A\cap\partial B)$ belongs to $\{0,1,\ldots,9,11\}$. If the cubes have the same center and side length, the rank belongs to $\{0,1,\ldots,7,11\}$. In particular a pair of rank 10 cannot occur, regardless of translations and scale.
+For arbitrary Euclidean cubes the rank $b_1(\partial A\cap\partial B)$ belongs to $\{0,1,\ldots,9,11\}$. If the cubes have the same center, the rank belongs to $\{0,1,\ldots,7,11\}$. In particular a pair of rank 10 cannot occur, regardless of translations and scale.
 
 We use the notation for caps, corners $\pm u,\pm p_i$, the matrix $M=(m_{ij})$, and axial offsets $s$ from the [maximal-pair proof](maximal-pair-rigidity.md). A property used several times below holds if only the six patches on $A$ are nonempty and pairwise disjoint. Namely each cap has a marked maximizing corner, and any point of $B$ strictly in one cap satisfies the other five inequalities strictly. Thus the normalization $m_{ii}\le0$, $m_{ij}>0$ for $i\ne j$ still holds. For the strict off-diagonal inequalities one only needs to compare the values at the endpoints $p_i,-p_j$ of the edge in direction $e_k$. The endpoints strictly violate different inequalities, so both relevant coefficients are nonzero.
 
@@ -52,4 +52,18 @@ $$
 $$
 It gives $Z_1>Z_2$, contradicting the unique violated coordinate $m=2$. This proves that different-size concentric pairs have rank at most eight.
 
-For four concentric cubes with two equal-size pairs of different sizes, the sum of all six pair ranks is at most $2\cdot11+4\cdot8=54$. Hence the total is at most 183. With one repeated size and the other two distinct the bound is 180; if all four sizes are distinct it is 177. With multiplicities $3+1$ the bound is 186.
+Rank 8 is impossible for different-size concentric cubes, too. Its directional counts would be six and three, since five is impossible. All six $B$ patches must be active. An antipodal pair of missing facets would leave four active facets, among which exactly one merger is impossible by antipodality. Four or more missing facets leave at most two components. Among three components some component must be invariant under central reflection. Such a component contains both signs of at least two facet axes, since opposite facets cannot meet one another. Consequently there is exactly one component of four facets, and the remaining two opposite facets are singletons. On the four facets the possible adjacency graph is a square. Its edges occur in antipodal pairs, and selecting only one such pair leaves it disconnected. All four edges occur. The four defective edges of $B$ are therefore parallel, in the direction of the remaining facet axis.
+
+Exactly one opposite pair of edges on the marked hexagon is parallel to this direction. The other two cyclic equations are equalities, and $r>1$ as above. Use the same normalization $w>0$, $x_1>x_2>x_3>0$. The defective hex edges connect the pair of coordinate labels $3,1$, so the common direction of all defective $B$ edges is $e_2$.
+
+Using the formula for $Z$, its largest coordinate is $Z_1$. We already have $Z_1>Z_2$, and
+$$
+ Z_1-Z_3=2T(x_1-x_3)+2w(2x_2-x_1-x_3)>0.
+$$
+Indeed $|2x_2-x_1-x_3|<x_1-x_3$ and $T>w$ since $w^2+x_1^2\le1/2$ by $m_{11}\le0$. If $Z_1<r$, every edge incident to $u$ is defective. If $Z_1=r$, the two edges in directions $e_2,e_3$ are defective because the other coordinates are strictly inside their bounds. Both cases contradict parallelism. Thus $u$ strictly violates positive facet 1. The edge $u-t e_3$ is nondefective. Its common contact with facets 1 and 3 gives
+$$
+ (r-1)(m_{13}-m_{33})=2(x_2-x_3)(-w+x_1-x_2-x_3).
+$$
+The left side is positive. The right side is negative since $m_{11}\le0$ implies $x_1^2+w^2\le x_2^2+x_3^2$ and hence $x_1<x_2+x_3$. This contradiction proves the improved cap of seven.
+
+As a consequence **every four-cube concentric arrangement with at least two different side lengths has at most 183 regions**. At least three of its six pair ranks are at most seven, giving $R\le129+3\cdot11+3\cdot7=183$. Size multiplicities $2+2$, $2+1+1$ and $1+1+1+1$ give 179, 175 and 171, respectively.

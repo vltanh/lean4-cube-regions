@@ -4,7 +4,7 @@ Let $M_4$ be the maximum number of bounded connected components of the complemen
 
 $$183\le M_4\le189.$$
 
-If the four cubes are congruent and concentric the upper bound is **187**. Any configuration reaching 188 must therefore use cubes that differ in center or side length. In fact it must contain one of just two triples, the octahedral (Escher) triple or the golden triple. The exact unrestricted maximum remains open.
+If the four cubes are congruent and concentric the upper bound is **187**. If the cubes are concentric and have different side lengths, the upper bound is **183**. Any configuration reaching 188 must contain one of just two triples, the octahedral (Escher) triple or the golden triple, and a fourth cube centered elsewhere. The exact unrestricted maximum remains open.
 
 ## Proof
 
@@ -15,7 +15,7 @@ The known rational placement has 183 bounded regions. [Four-surface estimate and
 Three facts about maximal pairs determine the bound.
 
 1. A maximal pair has the same center and side length. After normalizing those, the two cubes either share a body diagonal or share a line through opposite edge midpoints with relative twist in $[\arccos(1/3),\pi/2]$, modulo cube symmetries. The proof follows the six edges joining the support corners of one cube for the six facets of the other. Intersections on opposite edges give equations that force equal scale, then equal center. [Rigidity and converse](maximal-pair-rigidity.md)
-2. Every nonmaximal pair has rank at most **9**. For congruent concentric cubes this improves to **7**. To lose only one of the twelve facet patches would require a single lost facet or a single edge entering the other cube. Five intact marked edge crossings force a translation incompatible with either possibility. In the concentric case antipodal symmetry and the edge equations rule out ranks eight and nine as well. [Rank gaps](pair-rank-gaps.md)
+2. Every nonmaximal pair has rank at most **9**. For concentric cubes of any side lengths this improves to **7**. To lose only one of the twelve facet patches would require a single lost facet or a single edge entering the other cube. Five intact marked edge crossings force a translation incompatible with either possibility. At a common center, antipodal symmetry and the edge equations also exclude ranks eight and nine. [Rank gaps](pair-rank-gaps.md)
 3. With at least five maximal pairs the count is at most **183**. Three cubes with a common body diagonal already reduce a triple's component bound by twelve. The other triangles of maximal pairs have a finite classification. A maximal edge in the octahedral triple has just one completion of that kind. A golden edge has three, and using two of them gives four members of the five-cube compound, with eighteen isolated fourfold points. [Triangle classification](saturated.md) · [Golden fourfold points](golden-count.md)
 
 If $e\le3$, the second fact gives
@@ -32,16 +32,20 @@ The third fact settles $e\ge5$. This proves the unrestricted bound. For congruen
 | 1 | 185 | A larger example requires the other two cubes to lie in distinct center-and-side-length classes from one another and from the maximal pair. |
 | 2 | 187 | If the two pairs meet at a cube, their third pair has rank at most seven and the bound improves to 185. |
 | 3 | 189 | A connected graph gives at most 183. A disconnected three-edge graph is a triangle and an isolated cube. |
-| 4 | 187 | All four cubes have the same center and size. |
+| 4 | 187 | All four cubes have the same center and size. Only a cycle of four maximal pairs can exceed 183. |
 | 5 or 6 | 183 | The nonaxial case gives at most 177. |
 
 For one maximal pair, putting a third cube in that pair's class creates two nonmaximal pairs of rank at most seven. Putting the other two cubes together in a separate class creates one. Either saving is sufficient to rule out 184 in the corresponding case.
 
-In the three-edge triangle case, a common body diagonal gives at most 183. The other possible triangles are octahedral or golden. Thus any configuration reaching 188 consists of one of those two explicit triples and a fourth cube with a different center or side length. Equality at 189 would require that each of the three pairs involving the fourth cube have rank nine and that every triple attain 32 common-boundary components.
+In the three-edge triangle case, a common body diagonal gives at most 183. The other possible triangles are octahedral or golden. Thus any configuration reaching 188 consists of one of those two explicit triples and a fourth cube with a different center. Its interior must contain the center of the triple. If it misses that point or merely touches it, the Escher triple gives at most 177 and the golden triple at most 183. [Central section of each pair](separated-fourth.md)
 
-For concentric cubes of unequal size, each cross-size pair has rank at most eight by the last section of the rank-gap proof. If the four sizes have multiplicities $2+2$, $2+1+1$, or $1+1+1+1$, the bounds are respectively 183, 180, and 177. With multiplicities $3+1$ the bound is 186.
+Equality at 189 would require that each of the three pairs involving the fourth cube have rank nine and that every triple attain 32 common-boundary components.
 
-Two further exclusions hold independently of this graph count. A pair with parallel edge directions forces $R\le183$. Four cubes with no point strictly inside all four also satisfy $R\le183$. For the specific three orientations in the 183 witness, the maximum over their three independent side lengths at a common center and every possible fourth cube is exactly 183. [Parallel edges](shared-directions.md) · [Empty common interior](empty-common-interior.md) · [Variable-size witness triple](scaled-triple.md)
+For concentric cubes of unequal sizes, at least three pairs cross size classes and each of those has rank at most seven. For multiplicities $3+1$, $2+2$, $2+1+1$, and $1+1+1+1$, the resulting bounds are 183, 179, 175, and 171, respectively.
+
+With four maximal pairs the graph is either a triangle with a fourth cube attached to one vertex or a four-cycle. The triangle case gives at most 183 by an exact quadratic sign calculation. A cycle using four distinct corner lines whose consecutive scalar products have positive product also gives at most 183. [Triangle with a fourth cube](triangle-with-fourth.md) · [Cycle of corner lines](corner-cycle.md)
+
+Every arrangement above 183 must have a point strictly inside all four cubes, intersecting edge skeletons for all six pairs, no parallel edge directions between cubes, and largest-to-smallest side ratio strictly below $1+1/\sqrt2$. For the specific three orientations in the 183 witness, the maximum over their three independent side lengths at a common center and every possible fourth cube is exactly 183. [Necessary contacts and sizes](necessary-conditions.md) · [Variable-size witness triple](scaled-triple.md)
 
 An explicit arrangement also answers a separate conjecture from the concentric-cube project. Its six pair ranks sum to 58 and its four triple intersections contribute 128 components. Their sum is 186, exceeding the proposed ceiling of 182. Eighteen fourfold intersections bring the actual region count down to 169. [Coordinates and integer checks](joint-bound-counterexample.md)
 
