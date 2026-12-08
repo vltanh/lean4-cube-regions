@@ -1,0 +1,132 @@
+\section{The unrestricted upper bound}\label{sec:upper}
+
+For a closed cube \(A\), the complement of \(\partial A\) is the
+disjoint union of \(\interior A\) and \(\R^3\setminus A\), both open.
+Every component of the complement of the walls therefore has a fixed
+pattern of membership in the cube interiors. A component with at least
+one interior membership is bounded.
+
+\subsection{Exterior and multiple-interior patterns}
+
+At a point \(x\) exterior to all three solids, choose a strictly
+violated supporting inequality \(\ell_i(x)>b_i\) for each cube, with
+\(\ell_i\) linear. Let \(L:\R^3\to\R^3\) have rows \(\ell_i\). If \(L\)
+is singular choose \(v\ne 0\) in its kernel. Otherwise take
+\(v=L^{-1}(1,1,1)\). Along the ray \(x+tv\), \(t\ge 0\), the three
+inequalities stay violated. The ray lies in a single component, so
+every component of the all-exterior pattern is unbounded.
+
+Consider the pattern inside \(A\) and \(B\) and outside \(C\).
+Intersect \(\interior A\cap\interior B\) with each open halfspace that
+strictly violates a defining inequality of \(C\). These convex sets
+cover the pattern. Each nonempty set lies in one component, so the
+pattern contributes at most six regions. The same bound holds for each
+choice of the two interior cubes. The common interior is convex and
+contributes at most one region.
+
+\subsection{Reaching the edges of a test box}
+
+Fix the cube whose interior contains the pattern. In its coordinates
+write a closed test box as \(H=[-r,r]^3\), where \(r>0\). The other
+solids \(B,C\) are each intersections of six closed halfspaces.
+Consider \(H\setminus(B\cup C)\). For any point \(x\) of this set choose
+one linear form \(f\) for a violated inequality of \(B\) and one linear
+form \(g\) for a violated inequality of \(C\). Write the violations with
+the larger values on the exterior side.
+
+Maximize \(g\) on the clipped box \(H\cap\{z:f(z)\ge f(x)\}\) and
+choose a vertex \(y\) of the maximizing face. Then \(y\) is a vertex
+of the clipped box. If two coordinates of \(y\) were strictly between
+their bounds, a nonzero vector supported on these coordinates could
+be chosen in the kernel of \(f\). A short segment in that direction
+through \(y\) would lie in the clipped box, contradicting extremality.
+Thus \(y\) is on a closed edge of \(H\). The segment from \(x\) to \(y\)
+stays in the two strictly violated halfspaces because
+\(f(y)\ge f(x)\) and \(g(y)\ge g(x)\).
+
+On an edge, each obstacle cuts a closed interval, which may be empty
+or a point. Every component of the part outside the two intervals
+contains a free endpoint or is the gap between two disjoint nonempty
+intervals. In the latter case the gap is unique on that edge, both
+obstacles meet the edge, and neither endpoint lies in both obstacles.
+Indeed, two intervals sharing an endpoint have interval union. Call
+the latter gaps \emph{middle gaps}, and write \(M\) for the set of
+edges that have one. Each component of the box complement contains
+a free corner or a middle gap.
+
+\subsection{The forests on the corners}
+
+Let \(V_B\) be the set of corners outside \(B\). Order the six
+defining inequalities of \(B\). Each vertex \(v\in V_B\) selects its
+first violated inequality. For each inequality fix a maximizing
+corner of its linear form over \(H\), choosing a coordinate sign
+at each zero coefficient. If \(v\) differs from the maximizing
+corner of its selected inequality, direct an edge from \(v\) by
+flipping one coordinate toward that corner. The linear form does
+not decrease along the edge, so the whole edge stays outside \(B\).
+
+Along such an edge the index of the first violated inequality
+decreases, or it stays the same and the number of coordinates
+differing from the maximizing corner decreases. Thus ranks strictly
+decrease in lexicographic order. Each vertex has at most one outgoing
+edge. An undirected cycle would have a vertex of maximal rank with
+two outgoing edges along the cycle, so the selected edges form a
+forest \(F_B\). A vertex with no outgoing edge is the chosen
+maximizer of its selected inequality. There is at most one such
+vertex per inequality, giving
+\[
+  |V_B|-|F_B|\le 6.
+\]
+Construct \(V_C,F_C\) in the same way.
+
+\begin{lemma}\label{lem:box}
+The set \(H\setminus(B\cup C)\) has at most \(16\) connected
+components.
+\end{lemma}
+
+\begin{proof}
+The common forest, with vertices \(V_B\cap V_C\) and edges
+\(F_B\cap F_C\), lies in the box complement. Free corners can
+therefore represent at most
+\(|V_B\cap V_C|-|F_B\cap F_C|\) components. Each edge in \(M\)
+contributes at most one additional component.
+
+Use the two opposite faces of \(H\) perpendicular to the third
+coordinate axis. Orient each square boundary cyclically. The
+outgoing edge assigns a distinct incident edge to every corner
+of \(H\). Write \(I\) for the corners in both obstacles. The
+edge assigned to a corner in \(I\) cannot lie in either forest.
+It also cannot have a middle gap, since its endpoint belongs to
+both obstacles. Moreover, both forests are disjoint from \(M\),
+since every edge with a middle gap meets both obstacles.
+Counting from the twelve edges gives
+\[
+  |M|\le 12-|F_B\cup F_C|-|I|.
+\]
+Using \(|I|=8-|V_B\cup V_C|\), the bound on the component count is
+\begin{align*}
+  |V_B\cap V_C|-|F_B\cap F_C|+|M|
+  &\le 4+|V_B|-|F_B|+|V_C|-|F_C|\\
+  &\le 16.
+\end{align*}
+\end{proof}
+
+\subsection{Passage to the open cube}
+
+Suppose there are \(17\) regions inside \(A\) alone. In the coordinates
+of \(A\), choose a representative from each region. A concentric closed
+box \(H\) with smaller side length than \(A\) contains the representatives:
+the largest absolute coordinate among them is strictly below the
+half-side length of \(A\). Every connected subset of \(H\setminus(B\cup
+C)\) is contained in the pattern inside \(A\) and outside \(B,C\). The
+representatives must lie in distinct components of the box complement,
+contradicting Lemma~\ref{lem:box}.
+
+There are three choices of the single interior cube and three choices
+of the exterior cube when two interiors contain the region. Including
+the common interior, the total number of bounded regions is at most
+\[
+  3\cdot16+3\cdot6+1=67.
+\]
+Theorem~\ref{thm:escher} gives the attaining triple and completes the
+proof of Theorem~\ref{thm:maximum}.

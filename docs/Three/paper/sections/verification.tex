@@ -1,0 +1,58 @@
+\section{Formal verification}\label{sec:verification}
+
+The \href{\repo}{Lean 4 library} models a cube by its centre, positive
+half-side length, and linear frame preserving squared Euclidean length.
+For a solid \(c+Q[-r,r]^3\), the frame in Lean is \(Q^{-1}\).
+The count in Theorems~\ref{thm:maximum} and~\ref{thm:escher} is a cardinal
+of a subtype of sets, with membership requiring a bounded connected
+component of the complement of the walls. The statements in
+\path{Palomar/Three/Challenge.lean} use the namespace
+\texttt{CubeRegions.Palomar}.
+\begin{itemize}
+\item \texttt{three\_cube\_maximum} asserts the bound and attainment
+  through \texttt{IsGreatest}.
+\item \texttt{escher\_region\_count} gives the exact count for the
+  solids described by the Escher inequalities.
+\end{itemize}
+The library proves that those solids are carriers of cubes in the
+orthogonal-frame model.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}p{0.44\linewidth}p{0.51\linewidth}@{}}
+\toprule
+Argument & Lean declaration\\
+\midrule
+Component count in a closed test box &
+  \path{Elementary.closed_box_single_count}\\
+Passage to an open cube &
+  \path{Elementary.cube_single_count}\\
+Assembly of the membership patterns &
+  \path{Elementary.regions_le_of_single_bounds}\\
+Distinct Escher regions &
+  \path{Escher.region_injective}\\
+Exhaustion by the rational witnesses &
+  \path{Escher.region_surjective}\\
+\bottomrule
+\end{tabular}
+\caption{Proof declarations in the namespace \texttt{CubeRegions}.}
+\end{table}
+
+\begin{samepage}
+The finite checks for the forest, the witness coordinates, and the
+admissible signs use kernel reduction. Comparator checks the Solution
+against the standalone Challenge and permits \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}. From the root of
+the repository the axiom audit and comparison can be run with
+\begin{verbatim}
+lake build
+lake env lean scripts/Audit.lean
+lake env lake comparator --config=Palomar/Three/comparator.json
+\end{verbatim}
+\end{samepage}
+
+The companion note on convex polytopes treats the bound by homology.
+Its supplementary Lean theorem takes the relevant Alexander duality
+identifications and Mayer-Vietoris exact-sequence fragments as explicit
+hypotheses. The Challenge states the cube maximum and the Escher count
+over the definitions above.

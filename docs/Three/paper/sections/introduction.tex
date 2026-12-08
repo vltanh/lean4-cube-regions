@@ -1,0 +1,47 @@
+\section{Introduction}
+
+Place three transparent cube shells in space and count the bounded
+compartments made by their walls. How many compartments can the best
+placement enclose? Hoeflin posed the three-cube problem in \emph{Omni}
+\cite{hoeflin}. The three-cube compound depicted in Escher's
+\emph{Waterfall} has $67$ cells, as reported by Weisstein with attribution
+to Hoeflin \cite{hart,weisstein}. We allow the three cubes to have
+independent centres, orientations, and positive side lengths.
+
+A cube is a closed solid of the form \(c+Q[-r,r]^3\), where \(c\in\R^3\),
+\(Q\) is orthogonal, and \(r>0\). For a triple of cubes \(A,B,C\), the
+walls are the set \(\partial A\cup\partial B\cup\partial C\). Write
+\(\regions(A,B,C)\) for the set of bounded connected components of its
+complement and \(\countregions(A,B,C)=|\regions(A,B,C)|\) for the
+cardinality. Coincident portions of the walls belong to the union as a
+single set. The count includes every bounded component of the complement.
+
+\begin{theorem}\label{thm:maximum}
+The greatest possible value of \(\countregions(A,B,C)\) over all triples
+of cubes in \(\R^3\) is \(67\).
+\end{theorem}
+
+The upper bound comes from the patterns of membership in the three
+interiors. A point outside all three solids has an escape ray. A region
+inside two cubes can be represented by a violated inequality of the
+third cube. The main step concerns points inside one cube and outside
+the other two. In a smaller closed box, a component must reach an edge.
+Counting gaps along the edges together with a forest on free corners
+bounds the number of components in this pattern by \(16\).
+
+For attainment, rotate copies of \([-1,1]^3\) through \(\pi/4\) about
+the three coordinate axes. Denote the resulting solids by \(D_1,D_2,D_3\),
+where \(D_i\) is rotated about axis \(i\).
+
+\begin{theorem}\label{thm:escher}
+The Escher compound satisfies \(\countregions(D_1,D_2,D_3)=67\).
+\end{theorem}
+
+The proof of Theorem~\ref{thm:escher} classifies its bounded regions
+directly. It uses rational representatives and the signs of the
+supporting-plane inequalities. In related work, the \texttt{dmi-000/cubes}
+project reports a maximum of \(67\) for concentric,
+pairwise-transverse configurations and studies a bound through homology
+of boundary intersections \cite{cuberesults,hexabound}. The elementary
+argument below applies at arbitrary placements and also covers
+degenerate intersections.

@@ -1,0 +1,105 @@
+\section{Regions of the Escher compound}\label{sec:escher}
+
+Put \(s=\sqrt2\). For \(x\in\R^3\) write \(a_i=|x_i|\). If \(i,j,k\)
+are distinct, then
+\[
+  D_i=\{x:a_i\le1,\ a_j+a_k\le s\}.
+\]
+This is the solid obtained by rotating \([-1,1]^3\) about axis \(i\):
+the two perpendicular coordinates in its frame are
+\((x_j+x_k)/\sqrt2\) and \((x_j-x_k)/\sqrt2\), up to signs and order.
+The identity
+\(\max(|u+v|,|u-v|)=|u|+|v|\) gives the description above. Its
+interior is given by strict inequalities.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/escher-compound.png}
+\caption{The Escher compound and the congruent cube shells that form it.
+The rotations share the same centre.}
+\label{fig:escher}
+\end{figure}
+
+\subsection{Supporting planes and region labels}
+
+A point in the interior of any \(D_h\) satisfies \(a_i<s\) for every
+\(i\). We first show that at such a point, equality on any supporting
+plane of \(D_i\) puts the point on \(\partial D_i\). If \(a_i=1\),
+then \(h\ne i\). With \(\ell\) the index other than \(h,i\), one has
+\(a_h<1=a_i\) and \(a_i+a_\ell<s\), so \(a_h+a_\ell<s\).
+Thus the point belongs to the axis face of \(D_i\). For a diagonal
+plane, an equality \(\epsilon x_j+\delta x_k=s\), with
+\(\epsilon,\delta\in\{-1,1\}\), forces both terms to be positive
+because each absolute coordinate is less than \(s\). Then
+\(a_j+a_k=s\), so \(h\ne i\). If \(h=j\), the inequality
+\(a_i+a_k<s\) gives \(a_i<a_j<1\). The case \(h=k\) gives
+\(a_i<a_k<1\). This puts the point on a diagonal face of \(D_i\).
+
+Every bounded region lies in the interior of some cube by the escape
+ray argument of Section~\ref{sec:upper}. Within that region no
+supporting-plane equality is possible, so the signs of all eighteen
+inequalities are constant. Conversely, the set defined by any fixed
+strict signs of the supporting-plane inequalities is convex and
+disjoint from the walls. Thus two points in bounded regions belong to
+the same region exactly when their sets of violated inequalities agree.
+
+\subsection{The possible inequality patterns}
+
+For a point in a bounded region define
+\[
+  U=\{i:a_i>1\},\qquad V=\{i:a_j+a_k>s,\ \{i,j,k\}=\{1,2,3\}\}.
+\]
+There is at least one index in neither set, since the point is inside
+some \(D_h\). There is at most one index in \(U\): two coordinates
+greater than \(1\) would both have to be perpendicular to axis \(h\)
+and their sum would exceed \(s\). If \(i\in U\), then \(i\notin V\).
+In fact, \(h\ne i\), and for the remaining coordinate \(\ell\) one
+has \(a_h<1<a_i\) and \(a_i+a_\ell<s\), hence \(a_h+a_\ell<s\).
+
+The signs of the violated supporting inequalities are determined by
+\(U,V\) and the coordinate signs. At index \(i\in U\), the violated
+axis inequality has the sign of \(x_i\). At index \(i\in V\), the
+violated diagonal inequality has the signs of \(x_j,x_k\). These
+signs are forced because \(a_j,a_k<s\), so a nonpositive summand
+could never give a sum greater than \(s\). Thus only the coordinates
+involved in a violation contribute sign choices.
+
+Table~\ref{tab:witnesses} lists all resulting possibilities. If
+\(U=\varnothing\), at most two diagonal thresholds are exceeded.
+If \(U\) has one element, its diagonal threshold is below \(s\),
+and at most one of the other two diagonal thresholds is exceeded.
+This gives the rows in the table up to cyclic permutation. Each row
+gives the absolute coordinates of a representative, and its positive
+entries can take independent signs. The comparisons follow from
+\(14/10<\sqrt2<15/10\). In each row the representative has the
+displayed \(U,V\), with strict comparisons on every supporting plane.
+Each nonzero representative coordinate appears in a violation. The
+sign choices and cyclic permutations therefore give exactly the
+distinct patterns indicated in the last column.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}cclcr@{}}
+\toprule
+\(U\) & \(V\) & \(10(a_1,a_2,a_3)\) & Cyclic permutations & Patterns\\
+\midrule
+\(\varnothing\) & \(\varnothing\) & \((0,0,0)\)   & \(1\) & \(1\)\\
+\(\{1\}\)       & \(\varnothing\) & \((11,0,0)\)  & \(3\) & \(6\)\\
+\(\varnothing\) & \(\{1\}\)       & \((0,8,8)\)   & \(3\) & \(12\)\\
+\(\{2\}\)       & \(\{3\}\)       & \((6,11,0)\)  & \(3\) & \(12\)\\
+\(\{3\}\)       & \(\{2\}\)       & \((6,0,11)\)  & \(3\) & \(12\)\\
+\(\varnothing\) & \(\{2,3\}\)     & \((9,6,6)\)   & \(3\) & \(24\)\\
+\bottomrule
+\end{tabular}
+\caption{Rational representatives and the distinct patterns obtained by
+cyclically permuting coordinates and choosing their signs.}
+\label{tab:witnesses}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:escher}]
+Every row representative, with any of its indicated signs or rotations,
+lies in a bounded region because some index belongs to neither \(U\)
+nor \(V\). The same sign pattern criterion shows that the witnesses
+lie in distinct regions and that every bounded region contains a
+witness. The table gives \(1+6+12+12+12+24=67\) regions.
+\end{proof}

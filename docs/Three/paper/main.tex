@@ -1,0 +1,43 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The maximum number of regions enclosed by three cubes}}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\regions}{\mathcal R}
+\newcommand{\countregions}{N}
+\newcommand{\interior}{\operatorname{int}}
+\newcommand{\repo}{https://github.com/vltanh/lean4-cube-regions}
+
+\title{The maximum number of regions enclosed by three cubes}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The surfaces of three Euclidean cubes enclose at most $67$ bounded
+regions, allowing independent centres, orientations, and positive side
+lengths. The bound includes tangencies and coincident faces. Inside one
+cube and outside the other two, each component reaches a corner or an
+edge gap in a smaller test box. Forests on the corners bound the number
+of such components. An exact classification by supporting planes gives
+$67$ regions for the Escher compound. The upper bound and the exact
+Escher count are verified in Lean~4.
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/upper-bound}
+\input{sections/escher-compound}
+\input{sections/verification}
+\input{references}
+\end{document}

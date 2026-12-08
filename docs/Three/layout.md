@@ -12,7 +12,7 @@
 | [`CubeRegions/Three/Escher/`](../../CubeRegions/Three/Escher) | Orthogonal frames for the attaining cubes, rational witnesses and convex sign chambers |
 | [`CubeRegions/Three/Polytope/`](../../CubeRegions/Three/Polytope) | The triple-boundary estimate and the conditional homological region bound |
 | [`Palomar/Three/`](../../Palomar/Three) | Standalone Challenge, library-backed Solution, Comparator configuration and submission metadata |
-| [`paper/`](paper) | Elementary proof and companion manuscript |
+| [`paper/`](paper/README.md) | Manuscript for the cube theorems and companion proofs |
 
 `Point` is `Fin 3 → ℝ`. The linear frame of a cube preserves the sum of squared coordinates. Its inverse takes the coordinate box of the given half-side length to the solid around the specified center. The topological frontier includes the edges and vertices, and set union handles coincident portions of boundaries. The cardinality in the theorem counts components even when finiteness has yet to be proved. [Definitions](../../CubeRegions/Defs.lean)
 
