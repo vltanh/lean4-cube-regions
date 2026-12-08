@@ -1,145 +1,17 @@
-import ThreeCube.Regions
-import Mathlib
+module
 
-/-! Supporting planes and vertices in the common boundary of three convex polyhedra.
-The polyhedral incidence lemma below is an outstanding formalization obligation. -/
+public import ThreeCube.Polyhedron
+public import ThreeCube.SeparatingHeight
+
+/-! Count the vertices by extremal supporting-plane slots and use them to
+bound the number of components of the triple boundary. -/
+
+@[expose] public section
 
 namespace ThreeCube
 
 noncomputable section
-
 open Set
-
-structure Halfspace where
-  normal : Point →L[ℝ] ℝ
-  nonzero : normal ≠ 0
-  offset : ℝ
-
-namespace Halfspace
-
-def closedSide (h : Halfspace) : Set Point := {x | h.normal x ≤ h.offset}
-
-def plane (h : Halfspace) : Set Point := {x | h.normal x = h.offset}
-
-theorem isClosed_plane (h : Halfspace) : IsClosed h.plane :=
-  isClosed_eq h.normal.continuous continuous_const
-
-theorem convex_closedSide (h : Halfspace) : Convex ℝ h.closedSide :=
-  convex_halfSpace_le h.normal.toLinearMap.isLinear h.offset
-
-theorem convex_plane (h : Halfspace) : Convex ℝ h.plane :=
-  convex_hyperplane h.normal.toLinearMap.isLinear h.offset
-
-private theorem outside_interior (h : Halfspace) {x : Point} (hx : x ∈ h.plane) :
-    x ∉ interior h.closedSide := by
-  intro hi
-  have hex : ∃ v, h.normal v ≠ 0 := by
-    by_contra! hv
-    apply h.nonzero
-    apply ContinuousLinearMap.ext
-    intro v
-    simpa using hv v
-  obtain ⟨v, hv⟩ := hex
-  have hpos : ∃ w, 0 < h.normal w := by
-    rcases lt_or_gt_of_ne hv with hn | hp
-    · exact ⟨-v, by simpa using hn⟩
-    · exact ⟨v, hp⟩
-  obtain ⟨w, hw⟩ := hpos
-  let f : ℝ → Point := fun t => x + t • w
-  have hopen : IsOpen (f ⁻¹' interior h.closedSide) :=
-    isOpen_interior.preimage (by dsimp [f]; fun_prop)
-  have hzero : (0 : ℝ) ∈ f ⁻¹' interior h.closedSide := by simpa [f] using hi
-  obtain ⟨ε, hε, hb⟩ := Metric.isOpen_iff.mp hopen 0 hzero
-  have ht : 0 < ε / 2 := half_pos hε
-  have hmem : ε / 2 ∈ Metric.ball (0 : ℝ) ε := by
-    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos ht]
-    linarith
-  have hh : f (ε / 2) ∈ h.closedSide := interior_subset (hb hmem)
-  change h.normal (x + (ε / 2) • w) ≤ h.offset at hh
-  change h.normal x = h.offset at hx
-  rw [map_add, map_smul] at hh
-  change h.normal x + ε / 2 * h.normal w ≤ h.offset at hh
-  linarith [mul_pos ht hw]
-
-/-- Cutting a set by a supporting plane gives an extreme subset. -/
-theorem extreme_plane_section (h : Halfspace) {K : Set Point} (hK : K ⊆ h.closedSide) :
-    IsExtreme ℝ K (K ∩ h.plane) := by
-  apply IsExposed.isExtreme
-  rintro ⟨p, hpK, hp⟩
-  refine ⟨h.normal, ?_⟩
-  change h.normal p = h.offset at hp
-  ext q
-  constructor
-  · rintro ⟨hq, heq⟩
-    change h.normal q = h.offset at heq
-    exact ⟨hq, fun y hy => (hK hy : h.normal y ≤ h.offset).trans_eq heq.symm⟩
-  · rintro ⟨hq, hmax⟩
-    exact ⟨hq, le_antisymm (hK hq) (hp ▸ hmax p hpK)⟩
-
-end Halfspace
-
-/-- Compact solid described by at most six genuine closed halfspaces in ℝ³.
-Repeated inequalities allow fewer than six facets. -/
-structure Polyhedron where
-  constraints : Fin 6 → Halfspace
-  compact_carrier : IsCompact {x : Point | ∀ i, x ∈ (constraints i).closedSide}
-  interior_nonempty : (interior {x : Point | ∀ i, x ∈ (constraints i).closedSide}).Nonempty
-
-namespace Polyhedron
-
-def carrier (P : Polyhedron) : Set Point := {x | ∀ i, x ∈ (P.constraints i).closedSide}
-
-/-- The supported boundary piece may be empty when a constraint is redundant. -/
-def facet (P : Polyhedron) (i : Fin 6) : Set Point := P.carrier ∩ (P.constraints i).plane
-
-theorem isClosed_carrier (P : Polyhedron) : IsClosed P.carrier :=
-  P.compact_carrier.isClosed
-
-theorem convex_carrier (P : Polyhedron) : Convex ℝ P.carrier := by
-  have heq : P.carrier = ⋂ i, (P.constraints i).closedSide := by
-    ext x
-    simp [carrier]
-  rw [heq]
-  exact convex_iInter fun i => (P.constraints i).convex_closedSide
-
-theorem convex_facet (P : Polyhedron) (i : Fin 6) : Convex ℝ (P.facet i) :=
-  P.convex_carrier.inter (P.constraints i).convex_plane
-
-theorem isClosed_facet (P : Polyhedron) (i : Fin 6) : IsClosed (P.facet i) :=
-  P.isClosed_carrier.inter (P.constraints i).isClosed_plane
-
-theorem frontier_eq_iUnion_facet (P : Polyhedron) :
-    frontier P.carrier = ⋃ i, P.facet i := by
-  rw [P.isClosed_carrier.frontier_eq]
-  ext x
-  constructor
-  · rintro ⟨hx, hxi⟩
-    by_contra hm
-    have hstrict : ∀ i, (P.constraints i).normal x < (P.constraints i).offset := by
-      intro i
-      apply lt_of_le_of_ne (hx i)
-      exact fun heq => hm (mem_iUnion.mpr ⟨i, hx, heq⟩)
-    let U : Set Point := ⋂ i, {y | (P.constraints i).normal y < (P.constraints i).offset}
-    have hopen : IsOpen U := isOpen_iInter_of_finite fun i =>
-      isOpen_lt (P.constraints i).normal.continuous continuous_const
-    have hsub : U ⊆ P.carrier := by
-      intro y hy i
-      have hlt : (P.constraints i).normal y < (P.constraints i).offset := mem_iInter.mp hy i
-      exact hlt.le
-    exact hxi (interior_maximal hsub hopen (mem_iInter.mpr hstrict))
-  · intro hx
-    obtain ⟨i, hi⟩ := mem_iUnion.mp hx
-    refine ⟨hi.1, ?_⟩
-    intro hxi
-    exact (P.constraints i).outside_interior hi.2
-      (interior_mono (show P.carrier ⊆ (P.constraints i).closedSide from fun y hy => hy i) hxi)
-
-theorem facet_subset_frontier (P : Polyhedron) (i : Fin 6) :
-    P.facet i ⊆ frontier P.carrier := by
-  rw [P.frontier_eq_iUnion_facet]
-  exact subset_iUnion _ i
-
-end Polyhedron
 
 def tripleBoundary (A B C : Polyhedron) : Set Point :=
   frontier A.carrier ∩ frontier B.carrier ∩ frontier C.carrier
@@ -147,17 +19,307 @@ def tripleBoundary (A B C : Polyhedron) : Set Point :=
 def commonSolid (A B C : Polyhedron) : Set Point :=
   A.carrier ∩ B.carrier ∩ C.carrier
 
-/-- Geometric incidence obligation for a compact intersection of at most 18 halfspaces.
-In dimensions zero through two the vertex count is at most 18, including an empty
-intersection. In dimension three, record Euler's formula, the minimum vertex degree
-and the fact that every facet is supported by one of the defining inequalities. -/
-private theorem bounded_polyhedron_incidence {ι : Type} [Fintype ι]
-    (planes : ι → Halfspace) (hn : Fintype.card ι ≤ 18)
-    (K : Set Point) (hK : K = {x | ∀ i, x ∈ (planes i).closedSide}) (hc : IsCompact K) :
-    Cardinal.mk (K.extremePoints ℝ) ≤ 18 ∨
-      ∃ v e f : ℕ, Cardinal.mk (K.extremePoints ℝ) = (v : Cardinal) ∧
-        v + f = e + 2 ∧ 3 * v ≤ 2 * e ∧ f ≤ 18 := by
-  sorry
+open scoped BigOperators
+
+/-- At a vertex of a finite halfspace intersection the active equations have
+trivial common kernel. An inactive inequality remains strict on a small
+interval in either direction, so a nonzero kernel vector gives a segment
+through the alleged extreme point. Compactness is unnecessary. -/
+theorem active_normals_separate {ι : Type} [Finite ι] (p : ι → Halfspace)
+    {K : Set Point} (hK : K = {x | ∀ i, x ∈ (p i).closedSide})
+    {x : Point} (hx : x ∈ K.extremePoints ℝ) {v : Point}
+    (hv : ∀ i, x ∈ (p i).plane → (p i).normal v = 0) : v = 0 := by
+  classical
+  have hmem := hx.1
+  rw [hK] at hmem
+  have feasible : ∀ i, (p i).normal x ≤ (p i).offset := hmem
+  let inactive := {i : ι // (p i).normal x ≠ (p i).offset}
+  let U : Set ℝ := ⋂ i : inactive, {t : ℝ | (p i.val).normal (x + t • v) < (p i.val).offset}
+  have hopen : IsOpen U := isOpen_iInter_of_finite fun i =>
+    isOpen_lt ((p i.val).normal.continuous.comp (continuous_const.add
+      (continuous_id.smul continuous_const))) continuous_const
+  have hz : (0 : ℝ) ∈ U := by
+    apply mem_iInter.mpr
+    intro i
+    change (p i.val).normal (x + (0 : ℝ) • v) < _
+    simpa using lt_of_le_of_ne (feasible i.val) i.property
+  obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp hopen 0 hz
+  let t := r / 2
+  have ht : 0 < t := half_pos hr
+  have ht' : t < r := by dsimp [t]; linarith
+  have localFeasible {a : ℝ} (ha : |a| < r) : x + a • v ∈ K := by
+    rw [hK]
+    intro i
+    change (p i).normal (x + a • v) ≤ (p i).offset
+    by_cases h : (p i).normal x = (p i).offset
+    · simp [map_add, map_smul, h, hv i h]
+    · have ha' : a ∈ Metric.ball (0 : ℝ) r := by simpa [Real.dist_eq] using ha
+      have hi := mem_iInter.mp (hball ha') (⟨i, h⟩ : inactive)
+      exact (show (p i).normal (x + a • v) < _ from hi).le
+  have hp : x + t • v ∈ K := localFeasible (by rwa [abs_of_pos ht])
+  have hm : x - t • v ∈ K := by
+    simpa [sub_eq_add_neg] using
+      (localFeasible (a := -t) (by rwa [abs_neg, abs_of_pos ht]))
+  have he := hx.2 hp hm (mem_openSegment_add_sub (𝕜 := ℝ) x (t • v))
+  have hv0 : t • v = 0 := by simpa using he
+  exact (smul_eq_zero.mp hv0).resolve_left ht.ne'
+
+/-- Choose three distinct active inequalities whose normals span the dual. -/
+theorem vertex_has_normal_basis {ι : Type} [Fintype ι] (p : ι → Halfspace)
+    {K : Set Point} (hK : K = {x | ∀ i, x ∈ (p i).closedSide})
+    {x : Point} (hx : x ∈ K.extremePoints ℝ) :
+    ∃ idx : Fin 3 → ι, Function.Injective idx ∧ (∀ j, x ∈ (p (idx j)).plane) ∧
+      Submodule.span ℝ (range (fun j => (p (idx j)).normal.toLinearMap)) = ⊤ := by
+  classical
+  let active := {i : ι // x ∈ (p i).plane}
+  let L : active → Module.Dual ℝ Point := fun i => (p i.val).normal.toLinearMap
+  have htop : Submodule.span ℝ (range L) = ⊤ := by
+    apply top_unique
+    intro f _
+    apply FiniteDimensional.mem_span_of_iInf_ker_le_ker
+    intro v hv
+    have hz : v = 0 := active_normals_separate p hK hx (fun i hi =>
+      (Submodule.mem_iInf _).mp hv (⟨i, hi⟩ : active))
+    simp [hz]
+  have hd : Module.finrank ℝ (Submodule.span ℝ (range L)) = 3 := by
+    rw [htop]
+    simp [Point]
+  obtain ⟨b, hb, hspan, hind⟩ :
+      ∃ b : Fin 3 → Module.Dual ℝ Point, (∀ j, b j ∈ range L) ∧
+        Submodule.span ℝ (range b) = Submodule.span ℝ (range L) ∧ LinearIndependent ℝ b := by
+    simpa only [hd] using Submodule.exists_fun_fin_finrank_span_eq ℝ (range L)
+  choose k hk using hb
+  let idx : Fin 3 → ι := fun j => (k j).val
+  have hi : Function.Injective idx := by
+    intro j l heq
+    apply hind.injective
+    have h : k j = k l := Subtype.ext heq
+    rw [← hk j, ← hk l, h]
+  refine ⟨idx, hi, fun j => (k j).property, ?_⟩
+  have he : (fun j => (p (idx j)).normal.toLinearMap) = b := funext hk
+  rw [he, hspan, htop]
+
+/-- Three active defining planes uniquely determine each extreme point. -/
+theorem vertex_has_defining_triple {ι : Type} [Fintype ι] (p : ι → Halfspace)
+    {K : Set Point} (hK : K = {x | ∀ i, x ∈ (p i).closedSide})
+    {x : Point} (hx : x ∈ K.extremePoints ℝ) :
+    ∃ I : Finset ι, I.card = 3 ∧
+      (∀ i ∈ I, x ∈ (p i).plane) ∧
+      ∀ y : Point, (∀ i ∈ I, y ∈ (p i).plane) → y = x := by
+  classical
+  obtain ⟨idx, hi, hactive, htop⟩ := vertex_has_normal_basis p hK hx
+  let I := Finset.univ.image idx
+  refine ⟨I, ?_, ?_, ?_⟩
+  · simpa [I] using (Finset.card_image_of_injective Finset.univ hi)
+  · intro i hi'
+    obtain ⟨j, _, rfl⟩ := Finset.mem_image.mp hi'
+    exact hactive j
+  · intro y hy
+    let ev := Module.Dual.eval ℝ Point (y - x)
+    have hall : Submodule.span ℝ (range (fun j => (p (idx j)).normal.toLinearMap)) ≤ LinearMap.ker ev := by
+      apply Submodule.span_le.mpr
+      rintro f ⟨j, rfl⟩
+      rw [LinearMap.mem_ker]
+      change (p (idx j)).normal (y - x) = 0
+      have a := hy (idx j) (Finset.mem_image.mpr ⟨j, Finset.mem_univ _, rfl⟩)
+      have c := hactive j
+      change (p (idx j)).normal y = _ at a
+      change (p (idx j)).normal x = _ at c
+      rw [map_sub, a, c, sub_self]
+    rw [htop] at hall
+    funext j
+    have z := hall (show LinearMap.proj j ∈ (⊤ : Submodule ℝ (Module.Dual ℝ Point)) from
+      Submodule.mem_top)
+    change y j - x j = 0 at z
+    exact sub_eq_zero.mp z
+
+/-- Unconditional finite count, before using the sharper three-dimensional
+incidence estimate. This works equally for empty and lower-dimensional solids. -/
+theorem vertex_count_le_triples {ι : Type} [Fintype ι] (p : ι → Halfspace)
+    {K : Set Point} (hK : K = {x | ∀ i, x ∈ (p i).closedSide}) :
+    Cardinal.mk (K.extremePoints ℝ) ≤ ((Nat.choose (Fintype.card ι) 3 : ℕ) : Cardinal) := by
+  classical
+  let V := K.extremePoints ℝ
+  have cert (x : V) := vertex_has_defining_triple p hK x.property
+  let triples := (Finset.univ : Finset ι).powersetCard 3
+  let code (x : V) : ↥triples :=
+    ⟨(cert x).choose, Finset.mem_powersetCard.mpr
+      ⟨Finset.subset_univ _, (cert x).choose_spec.1⟩⟩
+  have hinj : Function.Injective code := by
+    intro x y h
+    apply Subtype.ext
+    apply (cert y).choose_spec.2.2 x.val
+    have hc : (cert x).choose = (cert y).choose := congrArg Subtype.val h
+    rw [← hc]
+    exact (cert x).choose_spec.2.1
+  calc
+    _ ≤ Cardinal.mk ↥triples := Cardinal.mk_le_of_injective hinj
+    _ = _ := by simp [triples, Cardinal.mk_fintype, Finset.card_powersetCard]
+
+
+/-- Among three real coefficients, two have a common weak sign. -/
+private theorem discard_one_coefficient (c : Fin 3 → ℝ) :
+    ∃ i : Fin 3, (∀ j, j ≠ i → 0 ≤ c j) ∨ (∀ j, j ≠ i → c j ≤ 0) := by
+  by_cases h₀ : 0 ≤ c 0 <;> by_cases h₁ : 0 ≤ c 1 <;> by_cases h₂ : 0 ≤ c 2
+  all_goals first
+    | exact ⟨0, Or.inl (by intro j hj; fin_cases j <;> first | contradiction | linarith)⟩
+    | exact ⟨0, Or.inr (by intro j hj; fin_cases j <;> first | contradiction | linarith)⟩
+    | exact ⟨1, Or.inl (by intro j hj; fin_cases j <;> first | contradiction | linarith)⟩
+    | exact ⟨1, Or.inr (by intro j hj; fin_cases j <;> first | contradiction | linarith)⟩
+    | exact ⟨2, Or.inl (by intro j hj; fin_cases j <;> first | contradiction | linarith)⟩
+    | exact ⟨2, Or.inr (by intro j hj; fin_cases j <;> first | contradiction | linarith)⟩
+
+/-- Every extreme vertex minimizes or maximizes the chosen height on the
+section cut out by at least one supporting plane. Expand the height in a
+basis of three active normals and discard one coefficient. On that plane
+its contribution vanishes and the other two slacks have a common sign. -/
+private theorem vertex_is_face_extremum {ι : Type} [Fintype ι] (p : ι → Halfspace)
+    {K : Set Point} (hK : K = {x | ∀ i, x ∈ (p i).closedSide})
+    (L : Module.Dual ℝ Point) {x : Point} (hx : x ∈ K.extremePoints ℝ) :
+    ∃ i, x ∈ (p i).plane ∧
+      ((∀ y ∈ K, y ∈ (p i).plane → L y ≤ L x) ∨
+       (∀ y ∈ K, y ∈ (p i).plane → L x ≤ L y)) := by
+  classical
+  obtain ⟨idx, _, active, ht⟩ := vertex_has_normal_basis p hK hx
+  let b (j : Fin 3) := (p (idx j)).normal.toLinearMap
+  have hL : L ∈ Submodule.span ℝ (range b) := ht.symm ▸ Submodule.mem_top
+  obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun ℝ).mp hL
+  obtain ⟨i, hi⟩ := discard_one_coefficient c
+  refine ⟨idx i, active i, ?_⟩
+  have diff (y : Point) : L y - L x = ∑ j, c j * b j (y-x) := by
+    simpa [LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul, map_sub] using
+      (congrArg (fun f : Module.Dual ℝ Point => f (y-x)) hc).symm
+  have neg (y : Point) (hy : y ∈ K) (j : Fin 3) : b j (y-x) ≤ 0 := by
+    rw [hK] at hy
+    change (p (idx j)).normal (y - x) ≤ 0
+    have ha : (p (idx j)).normal x = _ := active j
+    rw [map_sub, ha]
+    exact sub_nonpos.mpr (hy (idx j))
+  have zero (y : Point) (hy : y ∈ (p (idx i)).plane) : b i (y-x) = 0 := by
+    change (p (idx i)).normal (y-x) = 0
+    change (p (idx i)).normal y = _ at hy
+    have ha : (p (idx i)).normal x = _ := active i
+    rw [map_sub, hy, ha, sub_self]
+  rcases hi with hi | hi
+  · left
+    intro y hy hi'
+    apply sub_nonpos.mp
+    rw [diff]
+    apply Finset.sum_nonpos
+    intro j _
+    by_cases h : j = i
+    · simp [h, zero y hi']
+    · exact mul_nonpos_of_nonneg_of_nonpos (hi j h) (neg y hy j)
+  · right
+    intro y hy hi'
+    apply sub_nonneg.mp
+    rw [diff]
+    apply Finset.sum_nonneg
+    intro j _
+    by_cases h : j = i
+    · simp [h, zero y hi']
+    · exact mul_nonneg_of_nonpos_of_nonpos (hi j h) (neg y hy j)
+
+/-- If the finite halfspace intersection has at least two extreme points,
+its number of extreme points plus four is at most twice the number of
+inequalities. Two slots belong to each inequality (minimum and maximum of
+a separating height). Every vertex occupies a slot, while each of the
+global minimum and global maximum occupies at least three. -/
+theorem vertex_slot_count {ι : Type} [Fintype ι] (p : ι → Halfspace)
+    {K : Set Point} (hK : K = {x | ∀ i, x ∈ (p i).closedSide})
+    (V : Finset Point) (hV : (V : Set Point) = K.extremePoints ℝ) (hsize : 1 < V.card) :
+    V.card + 4 ≤ 2 * Fintype.card ι := by
+  classical
+  obtain ⟨L, hinj⟩ := exists_separating_height V
+  have memV {x : Point} (hx : x ∈ V) : x ∈ K.extremePoints ℝ := hV ▸ hx
+  have hn : V.Nonempty := Finset.card_pos.mp (by omega)
+  obtain ⟨lo, hlo, isLo⟩ := V.exists_min_image L hn
+  obtain ⟨hi, hhi, isHi⟩ := V.exists_max_image L hn
+  have hne : lo ≠ hi := by
+    intro he
+    have allEq (x : Point) (hx : x ∈ V) : x = lo := hinj hx hlo
+      (le_antisymm (by simpa only [he] using isHi x hx) (isLo x hx))
+    have h1 : V.card ≤ 1 := Finset.card_le_one.mpr fun a ha b hb => (allEq a ha).trans (allEq b hb).symm
+    omega
+  let slots : Finset (ι × Bool) := Finset.univ
+  let own (x : Point) (s : ι × Bool) : Prop :=
+    x ∈ (p s.1).plane ∧ ∀ y ∈ V, y ∈ (p s.1).plane →
+      if s.2 then L y ≤ L x else L x ≤ L y
+  have one (x : Point) (hx : x ∈ V) : 1 ≤ (slots.bipartiteAbove own x).card := by
+    obtain ⟨i, ha, h | h⟩ := vertex_is_face_extremum p hK L (memV hx)
+    · apply Finset.card_pos.mpr
+      refine ⟨(i,true), (Finset.mem_bipartiteAbove own).mpr ⟨Finset.mem_univ _, ha, ?_⟩⟩
+      intro y hy hm
+      exact h y (memV hy).1 hm
+    · apply Finset.card_pos.mpr
+      refine ⟨(i,false), (Finset.mem_bipartiteAbove own).mpr ⟨Finset.mem_univ _, ha, ?_⟩⟩
+      intro y hy hm
+      exact h y (memV hy).1 hm
+  have three (x : Point) (hx : x ∈ V) (s : Bool)
+      (h : ∀ y ∈ V, if s then L y ≤ L x else L x ≤ L y) :
+      3 ≤ (slots.bipartiteAbove own x).card := by
+    obtain ⟨idx, hidx, act, _⟩ := vertex_has_normal_basis p hK (memV hx)
+    let f : Fin 3 → ι × Bool := fun j => (idx j, s)
+    have hf : Function.Injective f := fun a b hab => hidx (congrArg Prod.fst hab)
+    have hsub : Finset.univ.image f ⊆ slots.bipartiteAbove own x := by
+      intro z hz
+      obtain ⟨j, _, rfl⟩ := Finset.mem_image.mp hz
+      exact (Finset.mem_bipartiteAbove own).mpr
+        ⟨Finset.mem_univ _, act j, fun y hy _ => h y hy⟩
+    have hcard := Finset.card_le_card hsub
+    simpa only [Finset.card_image_of_injective _ hf, Finset.card_univ, Fintype.card_fin]
+      using hcard
+  have unique (s : ι × Bool) : (V.bipartiteBelow own s).card ≤ 1 := by
+    apply Finset.card_le_one.mpr
+    intro a ha b hb
+    obtain ⟨haV, haP, haE⟩ := (Finset.mem_bipartiteBelow own).mp ha
+    obtain ⟨hbV, hbP, hbE⟩ := (Finset.mem_bipartiteBelow own).mp hb
+    have hab := haE b hbV hbP
+    have hba := hbE a haV haP
+    apply hinj haV hbV
+    cases hs : s.2 <;> simp only [hs, Bool.false_eq_true, if_false, if_true] at hab hba <;>
+      exact le_antisymm (by assumption) (by assumption)
+  let w (x : Point) : ℕ := 1 + (if x = lo then 2 else 0) + (if x = hi then 2 else 0)
+  have charge (x : Point) (hx : x ∈ V) : w x ≤ (slots.bipartiteAbove own x).card := by
+    by_cases hl : x = lo
+    · subst x
+      simpa [w, hne] using three lo hlo false isLo
+    by_cases hh : x = hi
+    · subst x
+      simpa [w, hne.symm] using three hi hhi true isHi
+    simpa [w, hl, hh] using one x hx
+  calc
+    V.card + 4 = ∑ x ∈ V, w x := by
+      simp [w, Finset.sum_add_distrib, hlo, hhi]
+      <;> omega
+    _ ≤ ∑ x ∈ V, (slots.bipartiteAbove own x).card := Finset.sum_le_sum charge
+    _ = ∑ s ∈ slots, (V.bipartiteBelow own s).card :=
+      Finset.sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow own
+    _ ≤ ∑ _s ∈ slots, 1 := Finset.sum_le_sum fun s _ => unique s
+    _ = 2 * Fintype.card ι := by simp [slots, mul_comm]
+
+/-- The sharp 32-vertex estimate for at most 18 defining inequalities,
+also covering lower-dimensional and empty intersections. -/
+theorem halfspace_vertex_bound {ι : Type} [Fintype ι] (p : ι → Halfspace)
+    (hn : Fintype.card ι ≤ 18) {K : Set Point}
+    (hK : K = {x | ∀ i, x ∈ (p i).closedSide}) :
+    Cardinal.mk (K.extremePoints ℝ) ≤ 32 := by
+  classical
+  have hf : (K.extremePoints ℝ).Finite := finite_coe_iff.mp <|
+    Cardinal.mk_lt_aleph0_iff.mp
+      ((vertex_count_le_triples p hK).trans_lt Cardinal.natCast_lt_aleph0)
+  let V := hf.toFinset
+  have hV : (V : Set Point) = K.extremePoints ℝ := hf.coe_toFinset
+  have le32 : V.card ≤ 32 := by
+    by_cases h : 1 < V.card
+    · have slots := vertex_slot_count p hK V hV h
+      omega
+    · omega
+  letI : Fintype (K.extremePoints ℝ) := hf.fintype
+  have hc : Fintype.card (K.extremePoints ℝ) = V.card := hf.card_toFinset.symm
+  rw [Cardinal.mk_fintype, hc]
+  exact_mod_cast le32
+
 
 theorem commonSolid_vertex_bound (A B C : Polyhedron) :
     Cardinal.mk ((commonSolid A B C).extremePoints ℝ) ≤ 32 := by
@@ -172,13 +334,7 @@ theorem commonSolid_vertex_bound (A B C : Polyhedron) :
       · exact hc k
     · exact fun h => ⟨⟨fun i => h (.inl i), fun j => h (.inr (.inl j))⟩,
         fun k => h (.inr (.inr k))⟩
-  have hc : IsCompact (commonSolid A B C) :=
-    (A.compact_carrier.inter_right B.isClosed_carrier).inter_right C.isClosed_carrier
-  rcases bounded_polyhedron_incidence planes (by norm_num) _ heq hc with h | ⟨v,e,f,hv,he,hd,hf⟩
-  · exact h.trans (by norm_num)
-  · have hbound : v ≤ 32 := by omega
-    rw [hv]
-    exact_mod_cast hbound
+  exact halfspace_vertex_bound planes (by norm_num) heq
 
 /-- Every triple-boundary point is in the same component of that boundary as
 some extreme point of the common solid. No transversality is needed. -/

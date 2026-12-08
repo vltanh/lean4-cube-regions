@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: The three-cube problem
+  description: >-
+    Three Euclidean cube surfaces enclose at most 67 bounded complementary
+    regions, allowing arbitrary centers, orientations and positive side
+    lengths. The three-cube Escher arrangement attains 67. This uncompiled
+    Lean draft gives an elementary upper bound using cube edges and an exact
+    classification of the regions in the attaining configuration.
+  authors: ["The-Anh Vu-Le", "OpenAI ChatGPT (Lean drafting)"]
+  license: Apache-2.0
+  responsible_maintainers: ["vltanh"]
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["52B10", "52C45"]
+sources:
+  - title: The maximum number of regions enclosed by three cubes
+    type: research note
+    relationship: formalizes
+    location: https://github.com/vltanh/lean4-three-cube/blob/492b3c8ac32b6850e4b0d1cbd7a88f8ae0245a01/paper/three-cube.pdf
+    note: The proved cube statements follow the unrestricted formulation and use the explicit witness coordinates. The upper bound takes a different proof route in Lean.
+  - title: Problem 36 of the Mega Test
+    authors: ["Ronald K. Hoeflin"]
+    location: "Omni 7, April 1985, p. 129; see also https://megasociety.org/admission/power/ (problem 26)"
+    type: article
+    relationship: background
+  - title: Cube 3-Compound
+    authors: ["Eric W. Weisstein"]
+    location: https://mathworld.wolfram.com/Cube3-Compound.html
+    type: encyclopedia article
+    relationship: background
+    note: Records the Escher configuration, its count, and the extremal question.
+  - title: Draft bound for convex cells with at most six faces
+    authors: ["dmi-000"]
+    location: https://github.com/dmi-000/cubes/blob/be551bc5e1c7c83e42399971b42c5d3299572067/HEXA_BOUND_DRAFT.md
+    type: research draft
+    relationship: background
+    note: Source for the Mayer–Vietoris reduction and pair bound in the companion manuscript.
+related_formalizations: []
+status:
+  scope: >-
+    The compared declarations give the unrestricted maximum over cubes and the
+    exact number for the specified Escher arrangement. Both have complete proof
+    scripts at the source level. The stronger arbitrary-polytope argument in
+    the PDF is conditional in the supplemental Lean module RegionBound.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6 Astra Pro"]
+      framework: ChatGPT
+      tool_setup: >-
+        AI-assisted proof design and Lean drafting with parallel source reviews.
+        Finite enumeration, integer arithmetic, convexity, and incidence
+        arguments are written in Lean. The proof does not call external scripts.
+      cost:
+        wall_time: "Multiple interactive drafting sessions"
+        spend_usd: "Not tracked"
+        hardware: "API and development workspace"
+      prompting_notes: Formulate the unrestricted cube maximum in Lean and provide an uncompiled draft with Palomar's trust boundary.
+  spend_usd: "Not tracked"
+  notes: An earlier independent integer check of the witness coordinates served as a development check. Its output is not consumed by Lean.
+fidelity:
+  divergences: >-
+    Both compared statements retain the original geometric definitions. The
+    upper-bound proof uses the cube skeleton in place of the PDF's homological
+    argument. The supplemental arbitrary-polytope theorem and higher-n
+    corollary are outside the compared claims.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: >-
+    Static mathematical and source review only. Lean elaboration, kernel
+    replay, Comparator, independent kernel review and independent human
+    verification have not been performed.
+alignment:
+  namespace: ThreeCube
+  statements:
+    - source: Theorem 1, sharp maximum for cube surfaces
+      lean: ThreeCube.Palomar.three_cube_maximum
+      module: Solution
+      status: uncompiled proof draft
+      note: IsGreatest includes attainment and a universal upper bound for all triples of cubes.
+    - source: Section 3, Escher configuration
+      lean: ThreeCube.Palomar.escher_region_count
+      module: Solution
+      status: uncompiled proof draft
+      note: Counts bounded connected components of the complement of the actual boundaries.
+acknowledgements: Mathlib, Hoeflin's problem, the Escher construction, and the cited earlier polytope arrangement work.

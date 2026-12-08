@@ -1,30 +1,26 @@
 # The three-cube problem
 
-**Three cube surfaces enclose at most 67 bounded regions in three-dimensional space.** The cubes may have arbitrary centers, orientations and positive side lengths. Three congruent cubes in the Escher compound attain the maximum. A region is an entire connected component of the complement of the union of the three surfaces.
+**The maximum number of bounded regions enclosed by the surfaces of three Euclidean cubes is 67.** The centers, orientations and positive side lengths vary independently. A region is a connected component of the complement of the three boundaries. The Escher arrangement attains the maximum.
 
-[Read the proof (PDF)](paper/three-cube.pdf) · [TeX source](paper/three-cube.tex) · [Unrestricted Lean statement](ThreeCube/Maximum.lean)
+[Elementary proof used in Lean](paper/elementary-proof.md) · [Manuscript with the polytope generalization (PDF)](paper/three-cube.pdf) · [Lean statements](Challenge.lean)
 
-## Why the upper bound is 67
+## Lean proof
 
-The proof works for any three bounded, full-dimensional convex polytopes with at most six facets each. Let $T$ be the common part of all three boundaries and $K$ the intersection of the three solids. At each point of $T$, choose one incident supporting plane from each polytope. The three planes cut out a face of $K$ lying entirely in $T$. This joins the point to a vertex of $K$ in the same component of $T$. The solid $K$ has at most 18 defining halfspaces and at most 32 vertices, including in lower-dimensional cases. Consequently $T$ has at most 32 components even when faces coincide.
+**Uncompiled draft.** Both compared theorems have Lean proof bodies. The proof sources contain zero admissions and zero project-defined axioms. All finite certificates are expressed in Lean and use kernel reduction. Elaboration, kernel checking and Comparator replay remain outstanding.
 
-Each pair of boundaries has first Betti number at most 11. Alexander duality and Mayer–Vietoris then bound the number of bounded regions by $3+3\cdot11+(32-1)=67$. The construction attains 48 regions inside exactly one cube, 18 inside exactly two, and one inside all three.
+| Declaration | Result | Proof |
+| --- | --- | --- |
+| `ThreeCube.Palomar.three_cube_maximum` | 67 is the greatest number attained by any triple of cubes | [Maximum.lean](ThreeCube/Maximum.lean) |
+| `ThreeCube.Palomar.escher_region_count` | The three solids specified by the 45-degree rotations have exactly 67 regions | [Exact.lean](ThreeCube/Exact.lean) |
 
-## Lean formalization status
+For the upper bound, fix the cube whose interior contains a region and remove the two closed obstacles. In any smaller closed box, every remaining component reaches an edge. It contains a free corner or the gap between the two obstacles on that edge. Counting the corners and gaps together gives at most 16 components. Each of the three double-interior patterns contributes at most six, and the common interior contributes at most one. A point outside all three cubes has a ray to infinity. [Component count](ThreeCube/SingleCount.lean) · [Passage to arbitrary cubes](ThreeCube/Transport.lean) · [Assembly](ThreeCube/RegionAssembly.lean)
 
-The Lean 4 source is an **uncompiled draft**. Its main theorem, `ThreeCube.three_cube_maximum`, states the maximum over all triples of Euclidean cubes. The project pins Lean and mathlib in [lean-toolchain](lean-toolchain) and [lakefile.toml](lakefile.toml). The manuscript gives the mathematical proofs of all six lemmas whose Lean bodies currently contain `sorry` or cites the underlying standard results. The scripts have yet to be elaborated and may require additional fixes.
+For attainment, 67 rational witnesses give distinct supporting-plane signs. The proof script classifies all feasible sign patterns inside at least one Escher cube and connects points in each pattern by convexity. [Witnesses](ThreeCube/Sharpness.lean) · [Sign classification](ThreeCube/WitnessMasks.lean)
 
-| Source | Contents |
-| --- | --- |
-| [Regions](ThreeCube/Regions.lean) | Cube surfaces and bounded components of their complement |
-| [UpperGeometry](ThreeCube/UpperGeometry.lean) | Supporting halfspaces, extreme points, and the 32-component bound. The polyhedral incidence lemma remains open in Lean. |
-| [RegionBound](ThreeCube/RegionBound.lean) | Rational Betti numbers and the count of 67. Five lemmas remain open in Lean, covering the second Betti number of a boundary sphere, two applications of Alexander duality, and two Mayer–Vietoris inequalities. |
-| [Cube](ThreeCube/Cube.lean) | Cubes with arbitrary centers, positive half-side lengths, and orthogonal frames, represented by six halfspaces |
-| [Sharpness](ThreeCube/Sharpness.lean) | The three explicit solids, 67 rational witnesses, and a supporting-plane sign argument separating their components |
-| [Maximum](ThreeCube/Maximum.lean) | Orthogonal frames for the witness cubes, attainment, and the unrestricted maximum |
+## Palomar draft
 
-## Earlier work
+The standalone [Challenge](Challenge.lean) imports Mathlib and defines the mathematical objects in full. Its two intentional statement holes belong to the Challenge side of the comparison. The [Solution](Solution.lean) imports the proof and prints the axiom dependencies of both declarations when replayed. The [Comparator configuration](comparator.json) permits only `propext`, `Quot.sound`, and `Classical.choice`. The [manifest](lake-manifest.json) pins the dependencies. The [metadata](formalization.yaml) records provenance, automation and review status.
 
-Hoeflin posed the problem in 1985. MathWorld records the 67-cell Escher construction and asks whether another placement can exceed it. [Hoeflin's wording, problem 26](https://megasociety.org/admission/power/) · [MathWorld](https://mathworld.wolfram.com/Cube3-Compound.html) · [Hart's cube compounds](https://www.georgehart.com/virtual-polyhedra/compound-cubes-info.html)
+The manuscript also proves an upper bound of 67 for arbitrary full-dimensional convex polytopes with at most six facets each. The supplemental Lean development proves the 32-vertex bound and states the remaining duality and exact-sequence inputs as explicit hypotheses for that broader theorem. The two compared cube theorems have no such hypotheses and their modules do not import the supplemental argument. [Supporting-plane bound](ThreeCube/UpperGeometry.lean) · [Conditional polytope theorem](ThreeCube/RegionBound.lean)
 
-The earlier `dmi-000/cubes` draft gives the Mayer–Vietoris reduction, the pair bound 11, and a general triple-boundary bound of 72. The common-face argument above lowers that last bound to 32. [Earlier general bound, §§2–3 and 6](https://github.com/dmi-000/cubes/blob/be551bc5e1c7c83e42399971b42c5d3299572067/HEXA_BOUND_DRAFT.md)
+Hoeflin posed the problem in 1985. MathWorld records the 67-cell construction and asks whether another placement can exceed it. The earlier `dmi-000/cubes` draft develops the Mayer–Vietoris count used in the PDF. [Hoeflin, problem 26](https://megasociety.org/admission/power/) · [MathWorld](https://mathworld.wolfram.com/Cube3-Compound.html) · [Earlier polytope bound](https://github.com/dmi-000/cubes/blob/be551bc5e1c7c83e42399971b42c5d3299572067/HEXA_BOUND_DRAFT.md)

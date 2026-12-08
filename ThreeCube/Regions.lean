@@ -1,8 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-! A bounded region is one entire connected component of the complement
 of the actual polytope surfaces. Using a cardinal in the statements avoids
 assigning zero to an infinite set of components. -/
+
+@[expose] public section
 
 namespace ThreeCube
 

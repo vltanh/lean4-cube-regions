@@ -1,4 +1,6 @@
-import ThreeCube.Regions
+module
+
+public import ThreeCube.Regions
 
 /-!
 # The Escher lower bound
@@ -11,6 +13,8 @@ face signs. Finite arithmetic distinguishes the sixty-seven witnesses.
 
 This file is an uncompiled draft.
 -/
+
+@[expose] public section
 
 namespace ThreeCube.Escher
 
@@ -33,12 +37,12 @@ private theorem sqrt_bounds : 14 / 10 < Real.sqrt 2 ∧ Real.sqrt 2 < 15 / 10 :=
     rw [h]
     norm_num
 
-private theorem body_closed (i : Fin 3) : IsClosed (body i) :=
+theorem body_closed (i : Fin 3) : IsClosed (body i) :=
   (isClosed_le (continuous_apply i).abs continuous_const).inter
     (isClosed_le ((continuous_apply (i + 1)).abs.add
       (continuous_apply (i + 2)).abs) continuous_const)
 
-private theorem openBody_open (i : Fin 3) : IsOpen (openBody i) :=
+theorem openBody_open (i : Fin 3) : IsOpen (openBody i) :=
   (isOpen_lt (continuous_apply i).abs continuous_const).inter
     (isOpen_lt ((continuous_apply (i + 1)).abs.add
       (continuous_apply (i + 2)).abs) continuous_const)
@@ -65,17 +69,17 @@ private theorem interior_body (i : Fin 3) : interior (body i) = openBody i := by
     nlinarith [mul_pos (sub_pos.mpr ht) (lt_of_lt_of_le hb h)]
   exact ⟨shrink zero_lt_one hbody.1, shrink (Real.sqrt_pos.2 (by norm_num)) hbody.2⟩
 
-private theorem frontier_body (i : Fin 3) : frontier (body i) = body i \ openBody i := by
+theorem frontier_body (i : Fin 3) : frontier (body i) = body i \ openBody i := by
   rw [frontier, (body_closed i).closure_eq, interior_body]
 
-private theorem openBody_coord_lt {i : Fin 3} {x : Point} (hx : x ∈ openBody i) (j : Fin 3) :
+theorem openBody_coord_lt {i : Fin 3} {x : Point} (hx : x ∈ openBody i) (j : Fin 3) :
     |x j| < Real.sqrt 2 := by
   rcases hx with ⟨ha, hb⟩
   have hs := sqrt_bounds.1
   fin_cases i <;> fin_cases j <;> norm_num at ha hb ⊢ <;>
     linarith [abs_nonneg (x 0), abs_nonneg (x 1), abs_nonneg (x 2)]
 
-private theorem openBody_bounded (i : Fin 3) : Bornology.IsBounded (openBody i) := by
+theorem openBody_bounded (i : Fin 3) : Bornology.IsBounded (openBody i) := by
   apply (isCompact_Icc (a := fun _ : Fin 3 => (-2 : ℝ)) (b := fun _ : Fin 3 => (2 : ℝ))).isBounded.subset
   intro x hx
   have h (j : Fin 3) : |x j| ≤ 2 := by
@@ -86,27 +90,27 @@ private theorem openBody_bounded (i : Fin 3) : Bornology.IsBounded (openBody i) 
 /-- A choice of one of the six outward supporting forms of a cube. -/
 abbrev Face := Bool ⊕ (Bool × Bool)
 
-private def signed {R : Type*} [Neg R] (s : Bool) (z : R) : R := if s then -z else z
+def signed {R : Type*} [Neg R] (s : Bool) (z : R) : R := if s then -z else z
 
-private def faceValue {R : Type*} [AddGroup R] (x : Fin 3 → R) (i : Fin 3) : Face → R
+def faceValue {R : Type*} [AddGroup R] (x : Fin 3 → R) (i : Fin 3) : Face → R
   | .inl s => signed s (x i)
   | .inr (s, t) => signed s (x (i + 1)) + signed t (x (i + 2))
 
-private noncomputable def level : Face → ℝ
+noncomputable def level : Face → ℝ
   | .inl _ => 1
   | .inr _ => Real.sqrt 2
 
 private theorem abs_signed (s : Bool) (a : ℝ) : |signed s a| = |a| := by
   cases s <;> simp [signed]
 
-private theorem continuous_faceValue (i : Fin 3) (f : Face) :
+theorem continuous_faceValue (i : Fin 3) (f : Face) :
     Continuous (fun x : Point => faceValue x i f) := by
   rcases f with s | ⟨s, t⟩
   · cases s <;> simp [faceValue, signed] <;> fun_prop
   · cases s <;> cases t <;> simp [faceValue, signed] <;> fun_prop
 
 /-- Inside any open cube, equality in any supporting plane hits a genuine face. -/
-private theorem supporting_plane_hits {x : Point} {a i : Fin 3} (ha : x ∈ openBody a)
+theorem supporting_plane_hits {x : Point} {a i : Fin 3} (ha : x ∈ openBody a)
     (f : Face) (he : faceValue x i f = level f) : x ∈ frontier (body i) := by
   have hab : |x i| = 1 ∨ |x (i + 1)| + |x (i + 2)| = Real.sqrt 2 := by
     rcases f with s | ⟨s, t⟩
@@ -140,10 +144,10 @@ inductive Witness
   | singleMixed (i : Fin 3) (s t u : Bool)
   deriving DecidableEq, Fintype
 
-private def rotated (i : Fin 3) (a b c : ℤ) (j : Fin 3) : ℤ :=
+def rotated (i : Fin 3) (a b c : ℤ) (j : Fin 3) : ℤ :=
   if j = i then a else if j = i + 1 then b else c
 
-private def sample : Witness → Fin 3 → ℤ
+def sample : Witness → Fin 3 → ℤ
   | .center => fun _ => 0
   | .doubleAxis i s => rotated i (signed s 11) 0 0
   | .doubleSlant i t u => rotated i 0 (signed t 8) (signed u 8)
@@ -151,7 +155,7 @@ private def sample : Witness → Fin 3 → ℤ
   | .singleZ i s u => rotated i (signed s 6) 0 (signed u 11)
   | .singleMixed i s t u => rotated i (signed s 9) (signed t 6) (signed u 6)
 
-private noncomputable def point (w : Witness) (j : Fin 3) : ℝ := (sample w j : ℝ) / 10
+noncomputable def point (w : Witness) (j : Fin 3) : ℝ := (sample w j : ℝ) / 10
 
 private def intInside (w : Witness) (i : Fin 3) : Prop :=
   |sample w i| < 10 ∧ |sample w (i + 1)| + |sample w (i + 2)| ≤ 14
@@ -167,22 +171,65 @@ private instance (w : Witness) (i : Fin 3) : Decidable (intOutside w i) := by
   unfold intOutside
   infer_instance
 
-private def intLevel : Face → ℤ
+def intLevel : Face → ℤ
   | .inl _ => 10
   | .inr _ => 14
 
-private def code (w : Witness) (i : Fin 3) (f : Face) : Bool :=
+def code (w : Witness) (i : Fin 3) (f : Face) : Bool :=
   decide (intLevel f < faceValue (sample w) i f)
 
-private theorem witness_count : Fintype.card Witness = 67 := by decide
+/-- Extract the first violated face in a cube. All the samples have at most one
+violation in each cube. The order makes the decoder total on arbitrary codes. -/
+def violated (c : Face → Bool) : Option Face :=
+  let faces : List Face :=
+    [.inl false, .inl true, .inr (false, false), .inr (false, true),
+      .inr (true, false), .inr (true, true)]
+  faces.find? c
 
-private theorem some_inside : ∀ w, ∃ i, intInside w i := by native_decide
-private theorem away_from_boundary : ∀ w i, intInside w i ∨ intOutside w i := by native_decide
+private def decodeDouble (i : Fin 3) : Face → Witness
+  | .inl s => .doubleAxis i s
+  | .inr (t, u) => .doubleSlant i t u
 
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 4000000 in
-private theorem codes_distinguish :
-    ∀ w v, (∀ i f, code w i f = code v i f) → w = v := by native_decide
+/-- When only cube i contains the sample, the other two cubes record signs in
+cyclic coordinate order (z,x) and (x,y) relative to i. -/
+private def decodeSingle (i : Fin 3) : Face → Face → Option Witness
+  | .inl t, .inr (s, _) => some (.singleY i s t)
+  | .inr (_, s), .inl u => some (.singleZ i s u)
+  | .inr (u, _), .inr (s, t) => some (.singleMixed i s t u)
+  | .inl _, .inl _ => none
+
+def decode (c : Fin 3 → Face → Bool) : Option Witness :=
+  match violated (c 0), violated (c 1), violated (c 2) with
+  | none, none, none => some .center
+  | some f, none, none => some (decodeDouble 0 f)
+  | none, some f, none => some (decodeDouble 1 f)
+  | none, none, some f => some (decodeDouble 2 f)
+  | none, some f, some g => decodeSingle 0 f g
+  | some g, none, some f => decodeSingle 1 f g
+  | some f, some g, none => decodeSingle 2 f g
+  | some _, some _, some _ => none
+
+theorem witness_count : Fintype.card Witness = 67 := by decide +kernel
+
+/-- Each of the 67 rows checks containment, avoidance of the three boundaries,
+and a left inverse for the face-sign map. Each branch reduces exact integer
+inequalities with the Lean kernel. -/
+private theorem sample_certificate (w : Witness) :
+    (∃ i, intInside w i) ∧ (∀ i, intInside w i ∨ intOutside w i) ∧
+      decode (code w) = some w := by
+  cases w with
+  | center => decide +kernel
+  | doubleAxis i s => fin_cases i <;> cases s <;> decide +kernel
+  | doubleSlant i t u => fin_cases i <;> cases t <;> cases u <;> decide +kernel
+  | singleY i s t => fin_cases i <;> cases s <;> cases t <;> decide +kernel
+  | singleZ i s u => fin_cases i <;> cases s <;> cases u <;> decide +kernel
+  | singleMixed i s t u => fin_cases i <;> cases s <;> cases t <;> cases u <;> decide +kernel
+
+private theorem codes_distinguish (w v : Witness) (h : ∀ i f, code w i f = code v i f) : w = v := by
+  have heq : code w = code v := funext fun i => funext (h i)
+  have hinv := congrArg decode heq
+  rw [(sample_certificate w).2.2, (sample_certificate v).2.2] at hinv
+  exact Option.some.inj hinv
 
 private theorem point_abs (w : Witness) (i : Fin 3) :
     |point w i| = ((|sample w i| : ℤ) : ℝ) / 10 := by
@@ -197,6 +244,10 @@ private theorem intInside_sound {w i} (h : intInside w i) : point w ∈ openBody
   simp only [point_abs]
   constructor <;> linarith [sqrt_bounds.1]
 
+theorem point_in_open (w : Witness) : ∃ i, point w ∈ openBody i := by
+  obtain ⟨i, hi⟩ := (sample_certificate w).1
+  exact ⟨i, intInside_sound hi⟩
+
 private theorem intOutside_sound {w i} (h : intOutside w i) : point w ∉ body i := by
   rintro ⟨ha, hb⟩
   simp only [point_abs] at ha hb
@@ -207,13 +258,13 @@ private theorem intOutside_sound {w i} (h : intOutside w i) : point w ∉ body i
       exact_mod_cast h
     linarith [sqrt_bounds.2]
 
-private theorem faceValue_point (w : Witness) (i : Fin 3) (f : Face) :
+theorem faceValue_point (w : Witness) (i : Fin 3) (f : Face) :
     faceValue (point w) i f = (faceValue (sample w) i f : ℝ) / 10 := by
   rcases f with s | ⟨s, t⟩
   · cases s <;> simp [faceValue, signed, point, neg_div]
   · cases s <;> cases t <;> simp [faceValue, signed, point, add_div, neg_div]
 
-private theorem code_true (w : Witness) (i : Fin 3) (f : Face) :
+theorem code_true (w : Witness) (i : Fin 3) (f : Face) :
     code w i f = true ↔ level f < faceValue (point w) i f := by
   rw [faceValue_point]
   simp only [code, decide_eq_true_eq]
@@ -234,24 +285,24 @@ private theorem code_true (w : Witness) (i : Fin 3) (f : Face) :
       have hr : (k : ℝ) ≤ 14 := by exact_mod_cast hk
       linarith [sqrt_bounds.1]
 
-private noncomputable abbrev walls := surfaces (body 0) (body 1) (body 2)
+noncomputable abbrev walls := surfaces (body 0) (body 1) (body 2)
 
-private theorem wall_subset (i : Fin 3) : frontier (body i) ⊆ walls := by
+theorem wall_subset (i : Fin 3) : frontier (body i) ⊆ walls := by
   fin_cases i <;> intro x hx <;> simp [walls, surfaces, hx]
 
-private theorem point_free (w : Witness) : point w ∈ wallsᶜ := by
+theorem point_free (w : Witness) : point w ∈ wallsᶜ := by
   have h (i : Fin 3) : point w ∉ frontier (body i) := by
     rw [frontier_body]
-    rcases away_from_boundary w i with hin | hout
+    rcases (sample_certificate w).2.1 i with hin | hout
     · exact fun hfront => hfront.2 (intInside_sound hin)
     · exact fun hfront => intOutside_sound hout hfront.1
   simp [walls, surfaces, h]
 
-private noncomputable def component (w : Witness) := connectedComponentIn wallsᶜ (point w)
+noncomputable def component (w : Witness) := connectedComponentIn wallsᶜ (point w)
 
 private theorem component_in_cube {w i} (h : intInside w i) : component w ⊆ openBody i := by
-  apply isPreconnected_connectedComponentIn.subset_left_of_subset_union (openBody_open i)
-    (body_closed i).isOpen_compl (v := (body i)ᶜ)
+  refine IsPreconnected.subset_left_of_subset_union (openBody_open i)
+    (body_closed i).isOpen_compl ?_ ?_ ?_ isPreconnected_connectedComponentIn
   · exact Set.disjoint_left.mpr fun _ hin hout => hout ⟨hin.1.le, hin.2.le⟩
   · intro x hx
     by_cases hin : x ∈ openBody i
@@ -262,21 +313,22 @@ private theorem component_in_cube {w i} (h : intInside w i) : component w ⊆ op
       exact (connectedComponentIn_subset _ _ hx) (wall_subset i hfront)
   · exact ⟨point w, mem_connectedComponentIn (point_free w), intInside_sound h⟩
 
-private noncomputable def region (w : Witness) : BoundedRegion walls :=
+noncomputable def region (w : Witness) : BoundedRegion walls :=
   ⟨component w, ⟨⟨point w, point_free w, rfl⟩, by
-    obtain ⟨i, hi⟩ := some_inside w
+    obtain ⟨i, hi⟩ := (sample_certificate w).1
     exact (openBody_bounded i).subset (component_in_cube hi)⟩⟩
 
 private theorem signs_preserved {w : Witness} {x : Point} (hx : x ∈ component w) (i : Fin 3)
     (f : Face) (hw : code w i f = true) : level f < faceValue x i f := by
-  obtain ⟨a, ha⟩ := some_inside w
-  apply isPreconnected_connectedComponentIn.lt_of_ne (continuous_faceValue i f).continuousOn _ _ hx
+  obtain ⟨a, ha⟩ := (sample_certificate w).1
+  refine IsPreconnected.lt_of_ne isPreconnected_connectedComponentIn
+    (continuous_faceValue i f).continuousOn ?_ ?_ hx
   · intro y hy he
     have hf := supporting_plane_hits (component_in_cube ha hy) f he
     exact (connectedComponentIn_subset _ _ hy) (wall_subset i hf)
   · exact ⟨point w, mem_connectedComponentIn (point_free w), (code_true _ _ _).mp hw⟩
 
-private theorem region_injective : Function.Injective region := by
+theorem region_injective : Function.Injective region := by
   intro w v he
   have hc : component w = component v := congrArg Subtype.val he
   have hv : point v ∈ component w := by rw [hc]; exact mem_connectedComponentIn (point_free v)
