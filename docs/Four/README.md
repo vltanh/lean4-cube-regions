@@ -2,9 +2,9 @@
 
 Let $M_4$ be the largest number of bounded connected components of the complement of the four surfaces. Each cube may have its own center, orientation and positive side length. The bounds in this setting are
 
-$$183 \le M_4 \le 195.$$
+$$183 \le M_4 \le 189.$$
 
-**For one explicit fixed triple the exact maximum over every possible fourth cube is 183.** Keep cubes B, C and D in the table below fixed. Cube A attains the maximum. The fourth cube can have any center, orientation and positive side length. The upper endpoint follows by setting $n=4$ in the repository's [polyhedral bound](../Three/paper/three-cube.tex). Its Lean specialization takes the existing `PolyhedralTopology` hypothesis. The exact value of $M_4$ remains open in this analysis.
+**For one explicit fixed triple the exact maximum over every possible fourth cube is 183.** Keep cubes B, C and D in the table below fixed. Cube A attains the maximum. The fourth cube can have any center, orientation and positive side length. The [paper upper bound of 189](paper/README.md) follows from rigidity of maximal pairs and a classification of their triples. The earlier [polyhedral bound of 195](../Three/paper/three-cube.tex) has a Lean specialization taking the existing `PolyhedralTopology` hypothesis. The exact value of $M_4$ remains open in this analysis.
 
 ## An explicit arrangement with 183 bounded regions
 

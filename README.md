@@ -6,7 +6,7 @@ Machine-checked proofs that three Euclidean cube surfaces enclose at most 67
 bounded regions and that the Escher compound attains 67. Each cube can have
 its own center, orientation and positive side length.
 
-For one explicit triple, the optimal fourth cube gives **183 bounded regions**, even when its center, orientation and side length vary freely. When all four cubes vary, the bounds are **183–195**. [Four-cube result and proof status](docs/Four/README.md)
+For one explicit triple, the optimal fourth cube gives **183 bounded regions**, even when its center, orientation and side length vary freely. When all four cubes vary, the paper bounds are **183–189**. [Unrestricted upper bound](docs/Four/paper/README.md). [Four-cube result and proof status](docs/Four/README.md)
 
 ## Definitions
 
