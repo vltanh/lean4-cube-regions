@@ -15,10 +15,27 @@ classification:
   arxiv: [math.MG, math.CO]
   msc2020: ["52B10", "52C45"]
 sources:
+  - title: Cube 3-Compound
+    authors: [Eric W. Weisstein]
+    location: https://mathworld.wolfram.com/Cube3-Compound.html
+    type: encyclopedia article
+    relationship: independently-proves
+    note: >-
+      Reports 67 cells for the Escher compound and attributes the count to
+      Ronald K. Hoeflin (1985). The Lean proof uses rational witnesses and
+      supporting-plane signs to show that the witnesses lie in distinct
+      bounded regions and exhaust them.
   - title: An elementary proof of the three-cube maximum
-    type: original-proof
+    type: research note
     relationship: other
     location: https://github.com/vltanh/lean4-cube-regions/blob/8db86943923fc70766f7cdeca5eed82608541b8d/paper/elementary-proof.md
+    note: >-
+      Gives the elementary upper bound of 67 used in Lean for triples of
+      cubes with independent centers, orientations and positive side lengths,
+      including tangencies and coincident faces. In a closed box inside one
+      cube, corner forests and edge gaps bound the components outside the
+      other two cubes. The proof combines this bound with the counts for the
+      other interior membership patterns.
   - title: The maximum number of regions enclosed by three cubes
     type: research note
     relationship: background
@@ -29,12 +46,6 @@ sources:
     location: "Omni 7, April 1985, p. 129"
     type: article
     relationship: background
-  - title: Cube 3-Compound
-    authors: [Eric W. Weisstein]
-    location: https://mathworld.wolfram.com/Cube3-Compound.html
-    type: encyclopedia article
-    relationship: background
-    note: Describes the Escher compound, its count and the extremal question.
   - title: Draft bound for convex cells with at most six faces
     authors: [dmi-000]
     location: https://github.com/dmi-000/cubes/blob/be551bc5e1c7c83e42399971b42c5d3299572067/HEXA_BOUND_DRAFT.md
