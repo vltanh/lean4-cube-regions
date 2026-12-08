@@ -26,7 +26,7 @@ sources:
     note: Describes the Escher witnesses and a homological proof for convex polytopes.
   - title: Problem 36 of the Mega Test
     authors: [Ronald K. Hoeflin]
-    location: "Omni 7, April 1985, p. 129; see also https://megasociety.org/admission/power/ (problem 26)"
+    location: "Omni 7, April 1985, p. 129"
     type: article
     relationship: background
   - title: Cube 3-Compound

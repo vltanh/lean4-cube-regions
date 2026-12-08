@@ -101,9 +101,10 @@ sequence fragments as hypotheses in `PolyhedralTopology`.
 
 ## Prior work
 
-Ronald K. Hoeflin posed the extremal problem. MathWorld records the count for
-the Escher compound and asks whether another arrangement can exceed it.
-[Hoeflin's problem](https://megasociety.org/admission/power/) · [MathWorld](https://mathworld.wolfram.com/Cube3-Compound.html)
+Ronald K. Hoeflin posed the extremal problem as Problem 36 of the Mega Test
+in *Omni* (April 1985, p. 129). MathWorld records the count for the Escher
+compound and asks whether another arrangement can exceed it.
+[MathWorld](https://mathworld.wolfram.com/Cube3-Compound.html)
 
 The `dmi-000/cubes` project studies concentric arrangements and develops the
 homological approach used in the companion manuscript.
