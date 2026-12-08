@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: The three-cube problem
+  description: >-
+    The surfaces of three Euclidean cubes enclose at most 67 bounded
+    complementary regions. Their centers, orientations and positive side
+    lengths vary independently. The Escher compound attains the bound.
+    The proof counts components using the cube edges and classifies the
+    regions of the Escher compound by supporting-plane signs.
+  authors: [The-Anh Vu-Le]
+  license: Apache-2.0
+  responsible_maintainers: [vltanh]
+classification:
+  arxiv: [math.MG, math.CO]
+  msc2020: ["52B10", "52C45"]
+sources:
+  - title: An elementary proof of the three-cube maximum
+    type: original-proof
+    relationship: other
+    location: https://github.com/vltanh/lean4-three-cube/blob/8db86943923fc70766f7cdeca5eed82608541b8d/paper/elementary-proof.md
+  - title: The maximum number of regions enclosed by three cubes
+    type: research note
+    relationship: background
+    location: https://github.com/vltanh/lean4-three-cube/blob/8db86943923fc70766f7cdeca5eed82608541b8d/paper/three-cube.pdf
+    note: Describes the Escher witnesses and a homological proof for convex polytopes.
+  - title: Problem 36 of the Mega Test
+    authors: [Ronald K. Hoeflin]
+    location: "Omni 7, April 1985, p. 129; see also https://megasociety.org/admission/power/ (problem 26)"
+    type: article
+    relationship: background
+  - title: Cube 3-Compound
+    authors: [Eric W. Weisstein]
+    location: https://mathworld.wolfram.com/Cube3-Compound.html
+    type: encyclopedia article
+    relationship: background
+    note: Describes the Escher compound, its count and the extremal question.
+  - title: Draft bound for convex cells with at most six faces
+    authors: [dmi-000]
+    location: https://github.com/dmi-000/cubes/blob/be551bc5e1c7c83e42399971b42c5d3299572067/HEXA_BOUND_DRAFT.md
+    type: research draft
+    relationship: background
+    note: Source for the Mayer-Vietoris reduction and pair bound in the companion manuscript.
+related_formalizations: []
+status:
+  scope: >-
+    The Palomar theorems establish the unrestricted three-cube maximum and
+    the exact count for the Escher compound. The supplementary polytope
+    theorem assumes Alexander duality identifications and a fragment of the
+    Mayer-Vietoris sequence in PolyhedralTopology.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI GPT-6 Astra Pro]
+      framework: ChatGPT
+      tool_setup: AI-assisted proof design and Lean drafting.
+      cost:
+        wall_time: Not tracked
+        spend_usd: Not tracked
+    - method: agent
+      models: [GPT-6]
+      framework: Codex
+      tool_setup: Lean elaboration, axiom audit and Comparator with the formalize-math-paper skill.
+      cost:
+        wall_time: Not tracked
+        spend_usd: Not tracked
+  notes: See docs/Three/CREDITS.md.
+fidelity:
+  divergences: >-
+    The cube upper bound follows the elementary proof by counting components
+    that meet the cube skeleton. The Escher result certifies rational witnesses
+    and proves an exhaustive classification of its convex sign chambers.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Lean compilation, an axiom audit and local Comparator replay check the compared theorems.
+alignment:
+  namespace: ThreeCube.Palomar
+  statements:
+    - source: An elementary proof of the three-cube maximum, main theorem
+      lean: ThreeCube.Palomar.three_cube_maximum
+      module: Palomar.Three.Solution
+      status: proved
+      note: IsGreatest expresses both attainment and the universal upper bound.
+    - source: The maximum number of regions enclosed by three cubes, Section 3
+      lean: ThreeCube.Palomar.escher_region_count
+      module: Palomar.Three.Solution
+      status: proved
+      note: Counts bounded connected components of the complement of the cube boundaries.

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Palomar.Three.Challenge",
+  "solution_module": "Palomar.Three.Solution",
+  "theorem_names": [
+    "ThreeCube.Palomar.escher_region_count",
+    "ThreeCube.Palomar.three_cube_maximum"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

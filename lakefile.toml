@@ -1,6 +1,6 @@
 name = "ThreeCube"
 version = "0.1.0"
-defaultTargets = ["ThreeCube", "Challenge", "Solution"]
+defaultTargets = ["ThreeCube", "Palomar"]
 
 [[require]]
 name = "mathlib"
@@ -9,11 +9,8 @@ rev = "01e15a6aed1979e23905291a839286daf27de4a8"
 
 [[lean_lib]]
 name = "ThreeCube"
+globs = ["ThreeCube", "ThreeCube.+"]
 
 [[lean_lib]]
-name = "Challenge"
-roots = ["Challenge"]
-
-[[lean_lib]]
-name = "Solution"
-roots = ["Solution"]
+name = "Palomar"
+globs = ["Palomar.+"]

@@ -1,26 +1,28 @@
-# The three-cube problem
+# Regions enclosed by cube surfaces
 
-**The maximum number of bounded regions enclosed by the surfaces of three Euclidean cubes is 67.** The centers, orientations and positive side lengths vary independently. A region is a connected component of the complement of the three boundaries. The Escher arrangement attains the maximum.
+[![Lean CI](https://github.com/vltanh/lean4-three-cube/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/vltanh/lean4-three-cube/actions/workflows/lean_action_ci.yml)
 
-[Elementary proof used in Lean](paper/elementary-proof.md) · [Manuscript with the polytope generalization (PDF)](paper/three-cube.pdf) · [Lean statements](Challenge.lean)
+The surfaces of three Euclidean cubes enclose at most **67 bounded regions**. The cubes may have independent centers, orientations and positive side lengths. The Escher compound attains the bound. A region is a connected component of the complement of the union of the surfaces.
 
-## Lean proof
+| Lean theorem | Statement |
+| --- | --- |
+| [`ThreeCube.three_cube_maximum`](ThreeCube/Three/Maximum.lean) | 67 is the greatest cardinality attained over all triples of cubes. |
+| [`ThreeCube.Escher.body_region_count`](ThreeCube/Three/Escher/Exact.lean) | Three cubes obtained by rotating $[-1,1]^3$ through 45° about the coordinate axes enclose exactly 67 bounded regions. |
 
-**Uncompiled draft.** Both compared theorems have Lean proof bodies. The proof sources contain zero admissions and zero project-defined axioms. All finite certificates are expressed in Lean and use kernel reduction. Elaboration, kernel checking and Comparator replay remain outstanding.
+The upper bound counts regions by which cube interiors contain them. Inside one cube and outside the other two, each component reaches a free corner or a gap on a cube edge. Forests on the corners give the bound for that pattern. In the Escher compound, rational witnesses represent the regions, and each feasible supporting-plane sign pattern lies in a single component. [Elementary proof](docs/Three/paper/elementary-proof.md)
 
-| Declaration | Result | Proof |
-| --- | --- | --- |
-| `ThreeCube.Palomar.three_cube_maximum` | 67 is the greatest number attained by any triple of cubes | [Maximum.lean](ThreeCube/Maximum.lean) |
-| `ThreeCube.Palomar.escher_region_count` | The three solids specified by the 45-degree rotations have exactly 67 regions | [Exact.lean](ThreeCube/Exact.lean) |
+Hoeflin posed the problem. MathWorld records the Escher compound's count and asks whether another arrangement can exceed it. The `dmi-000/cubes` project studies the concentric problem and develops the homological approach used in the companion manuscript. [Hoeflin's problem](https://megasociety.org/admission/power/) · [MathWorld](https://mathworld.wolfram.com/Cube3-Compound.html) · [Concentric cube results](https://github.com/dmi-000/cubes/blob/main/RESULTS.md)
 
-For the upper bound, fix the cube whose interior contains a region and remove the two closed obstacles. In any smaller closed box, every remaining component reaches an edge. It contains a free corner or the gap between the two obstacles on that edge. Counting the corners and gaps together gives at most 16 components. Each of the three double-interior patterns contributes at most six, and the common interior contributes at most one. A point outside all three cubes has a ray to infinity. [Component count](ThreeCube/SingleCount.lean) · [Passage to arbitrary cubes](ThreeCube/Transport.lean) · [Assembly](ThreeCube/RegionAssembly.lean)
+The [companion manuscript](docs/Three/paper/three-cube.pdf) treats arbitrary convex polytopes with at most six facets each. The [supplementary Lean theorem](ThreeCube/Three/Polytope/RegionBound.lean) assumes the topological inputs to that argument in `PolyhedralTopology`.
 
-For attainment, 67 rational witnesses give distinct supporting-plane signs. The proof script classifies all feasible sign patterns inside at least one Escher cube and connects points in each pattern by convexity. [Witnesses](ThreeCube/Sharpness.lean) · [Sign classification](ThreeCube/WitnessMasks.lean)
+## Build and verification
 
-## Palomar draft
+```sh
+lake exe cache get
+lake build
+lake env lean scripts/Audit.lean
+python3 scripts/check_shared_definitions.py
+lake env lake comparator --config=Palomar/Three/comparator.json
+```
 
-The standalone [Challenge](Challenge.lean) imports Mathlib and defines the mathematical objects in full. Its two intentional statement holes belong to the Challenge side of the comparison. The [Solution](Solution.lean) imports the proof and prints the axiom dependencies of both declarations when replayed. The [Comparator configuration](comparator.json) permits only `propext`, `Quot.sound`, and `Classical.choice`. The [manifest](lake-manifest.json) pins the dependencies. The [metadata](formalization.yaml) records provenance, automation and review status.
-
-The manuscript also proves an upper bound of 67 for arbitrary full-dimensional convex polytopes with at most six facets each. The supplemental Lean development proves the 32-vertex bound and states the remaining duality and exact-sequence inputs as explicit hypotheses for that broader theorem. The two compared cube theorems have no such hypotheses and their modules do not import the supplemental argument. [Supporting-plane bound](ThreeCube/UpperGeometry.lean) · [Conditional polytope theorem](ThreeCube/RegionBound.lean)
-
-Hoeflin posed the problem in 1985. MathWorld records the 67-cell construction and asks whether another placement can exceed it. The earlier `dmi-000/cubes` draft develops the Mayer–Vietoris count used in the PDF. [Hoeflin, problem 26](https://megasociety.org/admission/power/) · [MathWorld](https://mathworld.wolfram.com/Cube3-Compound.html) · [Earlier polytope bound](https://github.com/dmi-000/cubes/blob/be551bc5e1c7c83e42399971b42c5d3299572067/HEXA_BOUND_DRAFT.md)
+[Library layout](docs/Three/layout.md) · [Palomar Challenge](Palomar/Three/Challenge.lean) · [Solution](Palomar/Three/Solution.lean) · [Metadata](Palomar/Three/formalization.yaml) · [Credits](docs/Three/CREDITS.md)

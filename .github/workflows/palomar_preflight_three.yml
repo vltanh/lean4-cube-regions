@@ -1,0 +1,29 @@
+name: Palomar preflight (three cubes)
+
+on:
+  workflow_dispatch:
+    inputs:
+      authorization_relationship:
+        description: Authorization relationship for the preflight
+        required: true
+        type: choice
+        options:
+          - I am a responsible author or maintainer
+          - I have approval from a responsible author or maintainer
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: threecubepf1
+      mode: full
+      options: >-
+        {"comparator_config_path":"Palomar/Three/comparator.json",
+        "formalization_metadata_path":"Palomar/Three/formalization.yaml",
+        "authorization_relationship":${{ toJSON(inputs.authorization_relationship) }}}

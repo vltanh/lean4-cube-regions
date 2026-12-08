@@ -1,4 +1,4 @@
 module
 
-public import ThreeCube.Maximum
-public import ThreeCube.RegionBound
+public import ThreeCube.Three.Maximum
+public import ThreeCube.Three.Polytope.RegionBound
