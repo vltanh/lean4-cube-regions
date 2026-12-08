@@ -130,6 +130,30 @@ theorem polyhedra_upper_bound_with_pair_ranks (top : PolyhedralTopology) (A B C 
   rw [top.ambient (.union (.union (.union hS hT) hU) hV)]
   exact_mod_cast hbound
 
+/-- A fourth polyhedron may vary freely when the three base-pair ranks
+sum to at most 21. The rational witness has three base ranks equal to seven. -/
+theorem extension_upper_bound_of_base_pair_sum (top : PolyhedralTopology) (A B C D : Polyhedron)
+    (hbase : pairRank A B + pairRank A C + pairRank B C ≤ 21) :
+    Cardinal.mk (BoundedRegion (surfaces A.carrier B.carrier C.carrier D.carrier)) ≤ 183 := by
+  have ad : pairRank A D ≤ 11 := pair_betti_one_le top A D
+  have bd : pairRank B D ≤ 11 := pair_betti_one_le top B D
+  have cd : pairRank C D ≤ 11 := pair_betti_one_le top C D
+  have h : 129 + pairRankSum A B C D ≤ 183 := by
+    unfold pairRankSum
+    omega
+  exact (polyhedra_upper_bound_with_pair_ranks top A B C D).trans (by exact_mod_cast h)
+
+/-- For a fixed cube triple of total pair rank at most 21, every fourth
+cube gives at most 183 bounded regions, for any center, size, and frame. -/
+theorem fourth_cube_upper_bound_of_pair_ranks (top : PolyhedralTopology) (A B C : Cube)
+    (hbase : pairRank A.toPolyhedron B.toPolyhedron +
+      pairRank A.toPolyhedron C.toPolyhedron + pairRank B.toPolyhedron C.toPolyhedron ≤ 21)
+    (D : Cube) :
+    Cardinal.mk (BoundedRegion (surfaces A.carrier B.carrier C.carrier D.carrier)) ≤ 183 := by
+  simpa only [Cube.toPolyhedron_carrier] using
+    extension_upper_bound_of_base_pair_sum top A.toPolyhedron B.toPolyhedron
+      C.toPolyhedron D.toPolyhedron hbase
+
 /-- The general pair-rank bound is eleven for each of the six pairs. -/
 theorem polyhedra_upper_bound_of_topology (top : PolyhedralTopology) (A B C D : Polyhedron) :
     Cardinal.mk (BoundedRegion (surfaces A.carrier B.carrier C.carrier D.carrier)) ≤ 195 := by

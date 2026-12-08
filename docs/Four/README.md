@@ -4,7 +4,7 @@ Let $M_4$ be the largest number of bounded connected components of the complemen
 
 $$183 \le M_4 \le 195.$$
 
-The lower endpoint is attained by a known arrangement of congruent cubes with a common center. The upper endpoint follows by setting $n=4$ in the repository's [polyhedral bound](../Three/paper/three-cube.tex). Its Lean specialization takes the existing `PolyhedralTopology` hypothesis. The exact value of $M_4$ remains open in this analysis.
+**For one explicit fixed triple the exact maximum over every possible fourth cube is 183.** Keep cubes B, C and D in the table below fixed. Cube A attains the maximum. The fourth cube can have any center, orientation and positive side length. The upper endpoint follows by setting $n=4$ in the repository's [polyhedral bound](../Three/paper/three-cube.tex). Its Lean specialization takes the existing `PolyhedralTopology` hypothesis. The exact value of $M_4$ remains open in this analysis.
 
 ## An explicit arrangement with 183 bounded regions
 
@@ -35,8 +35,20 @@ It suffices to join overlapping patches that differ in just one choice of violat
 
 Of the 1105 patches, 910 are empty and 195 have rational witnesses. Among the feasible patches there are 12 certified joins, each joining a different pair of patches. All 252 single-choice comparisons between distinct labels have infeasibility certificates. This leaves 183 components.
 
+## Why 183 is optimal for the fixed triple B, C, D
+
+Each pair among B, C and D has a connected boundary-intersection graph with 14 vertices and 20 edges. Each therefore has first Betti number $20-14+1=7$. For any fourth cube X, each of its three pair intersections has first Betti number at most 11. The pair-sensitive bound below then gives
+
+$$R(B,C,D,X) \le 129 + 3\cdot 7 + 3\cdot 11 = 183.$$
+
+Cube A realizes equality. Each pair involving A has a connected graph with eight vertices and 18 edges, hence rank 11. A second count via Euler characteristic recovers the same 183 directly from the pair, triple and fourfold intersections. [Incidence computation](witness-incidences.md)
+
 ## The unrestricted upper bound
 
 Write $e_{ij}=b_1(\partial Q_i\cap\partial Q_j;\mathbb Q)$. The four-cube argument gives $R\le129+\sum_{i<j}e_{ij}$. The manuscript's pair bound gives $e_{ij}\le11$, hence $R\le195$. A pair with $e_{ij}\le6$ saves at least five from this ceiling. These Lean statements use the same Alexander duality and Mayer–Vietoris inputs as the repository's three-polyhedron result. [Four-cube inequalities](../../CubeRegions/Four/Upper.lean)
 
 For the sharper geometric estimate, call a pair regular when the cubes share no facet plane and their closed edge skeletons are disjoint. Six regular pairs give at most 153 regions. Any four-cube arrangement with at least 183 regions has at least five exceptional pairs. The proof of this refinement is in the [regular-pair note](regular-pairs.md).
+
+## Formalization scope
+
+The Lean modules define the four frames as Euclidean cubes, check the finite arithmetic certificate, and prove a general topological lemma about open covers. The correspondence between these particular labels and the bounded complementary components, and the geometric regular-pair refinement, are proved in the accompanying notes. The exact geometric count for the witness and the optimality statement for the fixed triple are paper conclusions. [Frames](../../CubeRegions/Four/RecordCubes.lean) · [Arithmetic certificate](../../CubeRegions/Four/Certificate.lean) · [Open covers](../../CubeRegions/Four/PatchCover.lean)

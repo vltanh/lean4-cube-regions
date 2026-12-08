@@ -9,7 +9,12 @@ import all CubeRegions.Common.Polyhedron
 import all CubeRegions.Common.SeparatingHeight
 import all CubeRegions.Common.SingleBoundary
 import all CubeRegions.Defs
+import all CubeRegions.Four.Certificate
+import all CubeRegions.Four.CertificateCircuits
+import all CubeRegions.Four.CertificatePatches
+import all CubeRegions.Four.CertificateTypes
 import all CubeRegions.Four.PatchCover
+import all CubeRegions.Four.RecordCubes
 import all CubeRegions.Four.Upper
 import all CubeRegions.Three.Escher.EscherCube
 import all CubeRegions.Three.Escher.Exact
