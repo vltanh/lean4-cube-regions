@@ -1,0 +1,126 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,xcolor}
+\usepackage{fancyhdr,hyperref}
+\definecolor{inkblue}{RGB}{25,75,100}
+\hypersetup{colorlinks=true,linkcolor=inkblue,urlcolor=inkblue,citecolor=inkblue,
+  pdftitle={The maximum number of regions enclosed by three cubes},
+  pdfsubject={A sharp bound for three convex polytopes of at most six facets each}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Three cubes}\fancyhead[R]{\small Bounded regions}
+\fancyfoot[C]{\thepage}\setlength{\headheight}{15pt}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}\newcommand{\intr}{\operatorname{int}}
+\newcommand{\red}{\widetilde b_0}\newcommand{\bd}{\partial}
+\linespread{1.08}\setlength{\parskip}{3pt}\setlength{\parindent}{1.1em}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries The maximum number of regions\\[3pt] enclosed by three cubes\par}
+  \medskip
+  {\small Research note \enspace$\cdot$\enspace 8 December 2026}
+\end{center}
+
+\noindent Three cube surfaces in $\R^3$ enclose at most 67 regions, and the Escher compound attains the bound. The upper bound holds for three convex polytopes with at most six facets each. The argument counts components of their common boundary using vertices of their common solid intersection.
+
+\section{The common boundary}
+A region is a connected component of the complement of the union of all the surfaces. We count only bounded regions. This is Hoeflin's formulation of the three-cube problem~\cite{hoeflin}. MathWorld records 67 for Escher's compound and asks whether a different placement can produce more~\cite{mathworld}.
+
+\begin{theorem}\label{thm:main}
+Let $P_1,P_2,P_3$ be bounded, closed, full-dimensional convex polytopes in $\R^3$, each with at most six facets. Their boundaries enclose at most 67 regions. Three congruent cubes attain this maximum. The bound allows arbitrary positions, orientations, and sizes, as well as tangencies and coincident faces.
+\end{theorem}
+
+Write $S_i=\bd P_i$, $E_{ij}=S_i\cap S_j$, and $T=S_1\cap S_2\cap S_3$. Let $c(X)$ count the connected components of $X$, with $c(\varnothing)=0$.
+
+\begin{lemma}\label{lem:triple}
+The triple boundary satisfies $c(T)\le 32$.
+\end{lemma}
+\begin{proof}
+Put $K=P_1\cap P_2\cap P_3$. Given $x\in T$, choose an incident facet of each $P_i$ with supporting plane $H_i$. The polytope $K$ lies in each of the three corresponding closed halfspaces. Hence
+\[
+ F=K\cap H_1\cap H_2\cap H_3
+\]
+is a nonempty face of $K$, possibly $K$ itself. Every point of $F$ belongs to all three chosen facets, hence to $T$. A vertex $v$ of $F$ is also a vertex of $K$, and the segment $[x,v]$ lies in $F$. Thus each component of $T$ contains a vertex of $K$. Distinct components contain distinct vertices.
+
+The description of $K$ uses at most 18 halfspaces. If $\dim K=3$, every facet of $K$ is supported by a defining plane, so its number $f$ of facets is at most 18. With $v$ vertices and $e$ edges, Euler's formula gives $v-e+f=2$. Every vertex has degree at least three, so $3v\le 2e$ and $v\le 2f-4\le 32$. If $\dim K=2$, the restricted halfspaces cut out a polygon in its affine plane with at most 18 edges and equally many vertices. A segment has two vertices and a point has one. An empty $K$ gives $T=\varnothing$.
+\end{proof}
+
+\newpage
+\section{From boundary intersections to bounded regions}
+Let $b_j(X)=\dim_\Q H_j(X;\Q)$, and put $\red(X)=\max\{c(X)-1,0\}$. The compact sets in the homology calculations are finite polyhedra. Subdividing along all facet planes and then triangulating gives compatible subcomplexes for their unions and intersections. Their connected components are path connected, as are the components of open subsets of a polyhedral sphere or of $\R^3$.
+
+\begin{lemma}\label{lem:pair}
+For any two of the polytopes, $b_1(\bd A\cap\bd B)\le 11$.
+\end{lemma}
+\begin{proof}
+Write $E=\bd A\cap\bd B$. If the interiors are disjoint, $A\cap B=E$. Indeed, a point in $\intr A\cap B$ would be approached by points of $\intr B$, since $B$ is the closure of its interior. An open ball in $\intr A$ would then meet $\intr B$. The same argument interchanges $A$ and $B$. In this case $E$ is convex or empty, so $b_1(E)=0$.
+
+Otherwise $K'=A\cap B$ has interior, and its boundary is a sphere by radial projection from an interior point. On this sphere,
+\[
+ \bd K'\setminus E=(\bd A\cap\intr B)\,\cup\,(\bd B\cap\intr A).
+\]
+Each of the two sets is covered by the intersections of the facets of one polytope with the interior of the other. These at most twelve patches are convex. Every component of their union contains a nonempty patch, so the complement of $E$ in the sphere has at most twelve components. Alexander duality on this sphere and equality of homology and cohomology ranks over $\Q$ give $b_1(E)=\red(\bd K'\setminus E)\le 11$~\cite{hatcher}. If $E$ is empty or is the whole sphere, $b_1(E)=0$ directly.
+\end{proof}
+
+\paragraph{Proof of the upper bound.}
+Put $S=S_1\cup S_2\cup S_3$. Outside a ball containing $S$, the complement is connected, so there is one unbounded region. In the one-point compactification of $\R^3$, infinity joins that region and preserves the others. Alexander duality on $\mathbb S^3$ now identifies the number of bounded regions with $b_2(S)$~\cite{hatcher}.
+
+For a union of two subcomplexes $U,V$, the reduced Mayer--Vietoris sequence bounds the dimension in degree $j$ of their union by the sum of the two dimensions in degree $j$ and the intersection dimension in degree $j-1$. Apply this in degree two to $S_1\cup S_2$ and then to $(S_1\cup S_2)\cup S_3$. The latter intersection is $E_{13}\cup E_{23}$. Its two pieces meet in $T$, so a third application, in degree one, gives
+\[
+ b_2(S)\le \sum_{i=1}^3 b_2(S_i)+\sum_{1\le i<j\le3} b_1(E_{ij})+\red(T).
+\]
+Each $S_i$ is a sphere. Lemmas~\ref{lem:triple} and~\ref{lem:pair} give $b_2(S)\le 3+3\cdot11+31=67$. \hfill $\square$
+
+\newpage
+\section{Three cubes attaining the bound}
+Rotate three copies of $[-1,1]^3$ by $45^\circ$, one about each coordinate axis. This is the uniform three-cube compound depicted in Escher's \emph{Waterfall}~\cite{hart,mathworld}. Let $a=|x|$, $b=|y|$, $c=|z|$, and $s=\sqrt2$. Using $\max\{|u+v|,|u-v|\}=|u|+|v|$, the three interiors are given by
+\[
+\begin{aligned}
+ \intr A &: a<1,\quad b+c<s,\\
+ \intr B &: b<1,\quad c+a<s,\\
+ \intr C &: c<1,\quad a+b<s.
+\end{aligned}
+\]
+Off the three surfaces, membership in each interior is locally constant. A whole component realizing a nonempty membership pattern lies in one of the bounded cubes. We distinguish several components of the same membership pattern by signs of nonzero coordinates. All decimals below denote exact rational numbers.
+
+\paragraph{Inside exactly two cubes.}
+Inside $B,C$ and outside the closed cube $A$, either $a>1$ or $b+c>s$. In the first case $b,c<s-1$, which forces $b+c<s$. The two cases are disjoint and relatively open, so they separate components. The first case has two $x$-signs, realized at $(\pm1.1,0,0)$. In the second, neither $y$ nor $z$ vanishes because $b,c<1$ and $b+c>s$. The four sign choices occur at $(0,\pm0.8,\pm0.8)$. Thus there are at least six components in this membership pattern. Cyclic permutation of the coordinates gives at least $3\cdot6=18$ components inside exactly two cubes.
+
+\paragraph{Inside exactly one cube.}
+Suppose a point is inside $A$ alone. The equality $b=1$ would force $c<s-1$, whence $a+c<s$. Such a point would be on $\bd B$. Similarly $c=1$ is excluded. The following three regimes therefore separate components, since $b,c$ vary continuously and $b+c<s$ prevents both from exceeding one.
+\begin{itemize}
+\item If $b>1$, then $c<s-1<1$. Exclusion from $C$ forces $a+b>s$. Also $b<s$, so $a>0$. Four $x,y$-signs occur at $(\pm0.6,\pm1.1,0)$.
+\item If $c>1$, interchanging $y,z$ gives four $x,z$-signs, represented by $(\pm0.6,0,\pm1.1)$.
+\item If $b,c<1$, exclusion from $B,C$ requires $a+c>s$ and $a+b>s$. All three coordinates are nonzero. The eight sign patterns occur at $(\pm0.9,\pm0.6,\pm0.6)$.
+\end{itemize}
+The displayed signs may be chosen independently. There are at least $4+4+8=16$ components inside $A$ alone, hence at least $3\cdot16=48$ inside exactly one cube. The origin lies in all three interiors. Together these witnesses give at least $18+48+1=67$ bounded regions. The upper bound proves equality and completes Theorem~\ref{thm:main}. \hfill $\square$
+
+\newpage
+\section{An upper bound for more surfaces}
+\begin{corollary}
+For $n\ge 2$, the boundaries of $n$ bounded full-dimensional convex $3$-polytopes with at most six facets each enclose at most
+\[
+ n+11\binom n2+32\binom n3-\binom{n-1}2
+\]
+bounded regions. This gives 195 for $n=4$ and 429 for $n=5$.
+\end{corollary}
+\begin{proof}
+Add one boundary $S$ after $k\ge 1$ earlier surfaces $S_1,\dots,S_k$. In degree two, Mayer--Vietoris increases the bound by at most $1+b_1(\bigcup_{i=1}^k E_i)$, where $E_i=S\cap S_i$. Each $E_i$ contributes at most 11 by Lemma~\ref{lem:pair}. When $E_j$ is joined to the preceding traces for $2\le j\le k$, its intersection with their union is a union of $j-1$ triple boundaries. Its component count is at most $32(j-1)$ by Lemma~\ref{lem:triple}, since the component count of a finite union is at most the sum of the counts of its pieces. Its reduced degree-zero rank is at most $32(j-1)-1$, including when the intersection is empty. Thus the total increment is at most
+\[
+ 1+11k+\sum_{j=2}^k\bigl(32(j-1)-1\bigr)
+ =1+11k+32\binom{k}{2}-(k-1).
+\]
+Start with one sphere and sum over $1\le k\le n-1$.
+\end{proof}
+
+\paragraph{Relation to earlier work.}
+The project \texttt{dmi-000/cubes} reports a bound of 67 in the concentric, pairwise-transverse setting. Its general draft gives the Mayer--Vietoris reduction, the pair bound 11, and a bound of 72 for components of a triple boundary~\cite{prior}. Lemma~\ref{lem:triple} replaces 72 by 32 for arbitrary positions and degeneracies. The sharpness configuration and its count of 67 predate this argument~\cite{hoeflin,mathworld,hart}.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{hoeflin} R. K. Hoeflin, Problem 36, \emph{Mega Test}, \emph{Omni} 7 (April 1985), p.~129. See also problem 26 of the \href{https://megasociety.org/admission/power/}{\emph{Hoeflin Power Test}}.
+\bibitem{mathworld} E. W. Weisstein, \href{https://mathworld.wolfram.com/Cube3-Compound.html}{\emph{Cube 3-Compound}}, Wolfram MathWorld.
+\bibitem{hatcher} A. Hatcher, \href{https://pi.math.cornell.edu/~hatcher/AT/ATpage.html}{\emph{Algebraic Topology}}, Cambridge University Press, 2002, \S\S\,2.2 and 3.3.
+\bibitem{hart} G. W. Hart, \href{https://www.georgehart.com/virtual-polyhedra/compound-cubes-info.html}{\emph{Compounds of Cubes}}, Virtual Polyhedra.
+\bibitem{prior} \texttt{dmi-000/cubes}, \href{https://github.com/dmi-000/cubes/blob/be551bc5e1c7c83e42399971b42c5d3299572067/PROJECT.md}{project notes}, \S\,10, and \href{https://github.com/dmi-000/cubes/blob/be551bc5e1c7c83e42399971b42c5d3299572067/HEXA_BOUND_DRAFT.md}{draft bound for convex cells with at most six faces}.
+\end{thebibliography}
+\end{document}
