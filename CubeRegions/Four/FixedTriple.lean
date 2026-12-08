@@ -90,5 +90,42 @@ theorem fixed_triple_maximum (top : PolyhedralTopology) :
   · rintro _ ⟨D, rfl⟩
     exact fixed_triple_fourth_cube_upper top D
 
+
+/-- Four cubes with a common center may have independent positive side lengths. -/
+def Concentric (A B C D : Cube) : Prop :=
+  A.center = B.center ∧ A.center = C.center ∧ A.center = D.center
+
+/-- Assembly of the sharp concentric theorem, using the attaining configuration
+and the two geometric inputs proved in the companion paper. -/
+theorem concentric_maximum_of_paper_inputs (top : PolyhedralTopology)
+    (pairGap : ∀ A B : Cube, A.center = B.center →
+      pairRank A.toPolyhedron B.toPolyhedron ≤ 7 ∨ pairRank A.toPolyhedron B.toPolyhedron = 11)
+    (dense : ∀ A B C D : Cube, Concentric A B C D →
+      4 ≤ (sixPairRanks A.toPolyhedron B.toPolyhedron C.toPolyhedron D.toPolyhedron).count 11 →
+      Cardinal.mk (BoundedRegion (surfaces A.carrier B.carrier C.carrier D.carrier)) ≤ 183) :
+    IsGreatest {n : Cardinal.{0} | ∃ A B C D : Cube, Concentric A B C D ∧
+      n = Cardinal.mk (BoundedRegion (surfaces A.carrier B.carrier C.carrier D.carrier))} 183 := by
+  constructor
+  · exact ⟨cube 0, cube 1, cube 2, cube 3, by simp [Concentric], record_region_count.symm⟩
+  · rintro _ ⟨A, B, C, D, hc, rfl⟩
+    let ranks := sixPairRanks A.toPolyhedron B.toPolyhedron C.toPolyhedron D.toPolyhedron
+    by_cases hd : 4 ≤ ranks.count 11
+    · exact dense A B C D hc hd
+    have gap : ∀ r ∈ ranks, r ≤ 7 ∨ r = 11 := by
+      intro r hr
+      simp only [ranks, sixPairRanks, List.mem_cons, List.not_mem_nil, or_false] at hr
+      rcases hr with h | h | h | h | h | h <;> subst r
+      · exact pairGap A B hc.1
+      · exact pairGap A C hc.2.1
+      · exact pairGap B C (hc.1.symm.trans hc.2.1)
+      · exact pairGap A D hc.2.2
+      · exact pairGap B D (hc.1.symm.trans hc.2.2)
+      · exact pairGap C D (hc.2.1.symm.trans hc.2.2)
+    have h := polyhedra_upper_bound_of_rank_gap top A.toPolyhedron B.toPolyhedron
+      C.toPolyhedron D.toPolyhedron 7 (by decide) gap
+    simp only [Cube.toPolyhedron_carrier] at h
+    apply h.trans
+    exact_mod_cast (show 129 + 6 * 7 + (11 - 7) * ranks.count 11 ≤ 183 by omega)
+
 end
 end CubeRegions.Four.Record

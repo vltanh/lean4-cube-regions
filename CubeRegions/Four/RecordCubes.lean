@@ -64,6 +64,9 @@ private def frame (i : Fin 4) : Point ≃ₗ[ℝ] Point where
     change squareLength (localCoords i x) = squareLength x
     fin_cases i <;> norm_num [squareLength, localCoords, numerator, axes, denominator] <;> ring
 
+/-- Every cube in the attaining configuration has center zero. -/
+@[simp] theorem cube_center (i : Fin 4) : (cube i).center = 0 := rfl
+
 theorem cube_carrier (i : Fin 4) :
     (cube i).carrier = {x | ∀ j, |numerator i j x| ≤ (denominator i : ℝ)} := by
   ext x
