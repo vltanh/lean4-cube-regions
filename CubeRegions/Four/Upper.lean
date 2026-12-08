@@ -210,6 +210,63 @@ theorem low_pair_count_le_two_of_183 (top : PolyhedralTopology) (A B C D : Polyh
   have hnat : 183 ≤ 195 - 5 * lowRankPairCount A B C D := by exact_mod_cast hcard
   omega
 
+
+/-- The six ranks, in the same order as `pairRankSum`. -/
+def sixPairRanks (A B C D : Polyhedron) : List ℕ :=
+  [pairRank A B, pairRank A C, pairRank B C, pairRank A D, pairRank B D, pairRank C D]
+
+private theorem sum_le_of_rank_gap (ranks : List ℕ) (k : ℕ) (hk : k ≤ 11)
+    (gap : ∀ r ∈ ranks, r ≤ k ∨ r = 11) :
+    ranks.sum ≤ k * ranks.length + (11 - k) * ranks.count 11 := by
+  induction ranks with
+  | nil => simp
+  | cons r rs ih =>
+    have htail := ih (fun v hv => gap v (List.mem_cons_of_mem _ hv))
+    have hr := gap r (by simp)
+    by_cases h : r = 11
+    · subst r
+      simp [List.count_cons, Nat.mul_succ, Nat.mul_add, Nat.add_mul] at ⊢
+      omega
+    · have hr' : r ≤ k := hr.resolve_right h
+      have hn : 11 ≠ r := Ne.symm h
+      simp [List.count_cons, h, hn, Nat.mul_succ, Nat.mul_add] at ⊢
+      omega
+
+/-- The geometric pair-rank gap turns the count of rank-eleven pairs into a
+region bound. The list records all six pairs even when two ranks coincide. -/
+theorem polyhedra_upper_bound_of_rank_gap (top : PolyhedralTopology) (A B C D : Polyhedron)
+    (k : ℕ) (hk : k ≤ 11) (gap : ∀ r ∈ sixPairRanks A B C D, r ≤ k ∨ r = 11) :
+    Cardinal.mk (BoundedRegion (surfaces A.carrier B.carrier C.carrier D.carrier)) ≤
+      ((129 + 6 * k + (11 - k) * (sixPairRanks A B C D).count 11 : ℕ) : Cardinal) := by
+  have hs := sum_le_of_rank_gap (sixPairRanks A B C D) k hk gap
+  have hsum : (sixPairRanks A B C D).sum = pairRankSum A B C D := by
+    simp [sixPairRanks, pairRankSum, Nat.add_assoc]
+  rw [hsum] at hs
+  have hlen : (sixPairRanks A B C D).length = 6 := rfl
+  rw [hlen, Nat.mul_comm k 6] at hs
+  have h : 129 + pairRankSum A B C D ≤
+      129 + 6 * k + (11 - k) * (sixPairRanks A B C D).count 11 := by omega
+  exact (polyhedra_upper_bound_with_pair_ranks top A B C D).trans (by exact_mod_cast h)
+
+/-- Numerical assembly of the 189 bound. The general rank gap, the stronger
+gap for four maximal pairs, and the geometric five-pair case are the inputs
+proved in the paper. They are explicit hypotheses of this draft. -/
+theorem upper_bound_189_of_paper_inputs (top : PolyhedralTopology) (A B C D : Polyhedron)
+    (gap : ∀ r ∈ sixPairRanks A B C D, r ≤ 9 ∨ r = 11)
+    (four : (sixPairRanks A B C D).count 11 = 4 →
+      ∀ r ∈ sixPairRanks A B C D, r ≤ 7 ∨ r = 11)
+    (many : 5 ≤ (sixPairRanks A B C D).count 11 →
+      Cardinal.mk (BoundedRegion (surfaces A.carrier B.carrier C.carrier D.carrier)) ≤ 183) :
+    Cardinal.mk (BoundedRegion (surfaces A.carrier B.carrier C.carrier D.carrier)) ≤ 189 := by
+  by_cases h : (sixPairRanks A B C D).count 11 ≤ 3
+  · apply (polyhedra_upper_bound_of_rank_gap top A B C D 9 (by decide) gap).trans
+    exact_mod_cast (show 129 + 6 * 9 + (11 - 9) * (sixPairRanks A B C D).count 11 ≤ 189 by omega)
+  by_cases hfour : (sixPairRanks A B C D).count 11 = 4
+  · apply (polyhedra_upper_bound_of_rank_gap top A B C D 7 (by decide) (four hfour)).trans
+    rw [hfour]
+    norm_num
+  exact (many (by omega)).trans (by norm_num)
+
 end
 
 end CubeRegions.Four
