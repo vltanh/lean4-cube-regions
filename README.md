@@ -5,6 +5,8 @@
 Machine-checked proofs that three Euclidean cube surfaces enclose at most 67
 bounded regions and that the Escher compound attains 67. Each cube can have
 its own center, orientation and positive side length.
+The [four-cube extension](docs/Four/README.md) gives the unrestricted interval
+183–195 and an independent count for a known 183-region arrangement.
 
 ## Definitions
 

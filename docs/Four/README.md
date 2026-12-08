@@ -1,0 +1,42 @@
+# Four cube surfaces
+
+Let $M_4$ be the largest number of bounded connected components of the complement of the four surfaces. Each cube may have its own center, orientation and positive side length. The bounds in this setting are
+
+$$183 \le M_4 \le 195.$$
+
+The lower endpoint is attained by a known arrangement of congruent cubes with a common center. The upper endpoint follows by setting $n=4$ in the repository's [polyhedral bound](../Three/paper/three-cube.tex). Its Lean specialization takes the existing `PolyhedralTopology` hypothesis. The exact value of $M_4$ remains open in this analysis.
+
+## An explicit arrangement with 183 bounded regions
+
+For each row below take the cube defined by $|a_j\cdot x|\le d$ for its three integer axes $a_j$. Within each row the three vectors have length $d$ and are mutually orthogonal. Thus each solid is a rotated copy of the side-two cube about the origin.
+
+| Cube | First axis | Second axis | Third axis | $d$ |
+|---|---|---|---|---:|
+| A | (1, 0, 0) | (0, 1, 0) | (0, 0, 1) | 1 |
+| B | (12, 30, 20) | (30, −20, 12) | (20, 12, −30) | 38 |
+| C | (15, 10, −6) | (6, −15, −10) | (−10, 6, −15) | 19 |
+| D | (−15, −10, −6) | (6, −15, 10) | (−10, 6, 15) | 19 |
+
+These are the four rotations called configuration A in [dmi-000/cubes](https://github.com/dmi-000/cubes/blob/be551bc5e1c7c83e42399971b42c5d3299572067/src/map_183.py). That project reports the 183 count and conjectures maximality among congruent concentric cubes. Its [results](https://github.com/dmi-000/cubes/blob/be551bc5e1c7c83e42399971b42c5d3299572067/RESULTS.md) distinguish exact counts for individual placements from bounds for the whole family.
+
+| Cubes containing the region | Feasible convex patches | Connected regions |
+|---|---:|---:|
+| Exactly one | 104 | 92 |
+| Exactly two | 66 | 66 |
+| Exactly three | 24 | 24 |
+| All four | 1 | 1 |
+| **Total** | **195** | **183** |
+
+Fix the subset of cubes whose interiors contain a point. Off the walls this subset is locally constant, so a connected region stays within one such subset. For each cube outside the subset, choose one of its six violated face inequalities. The six strict interior inequalities of each inside cube and the chosen exterior inequalities define an open convex patch. These patches cover the stratum, including points on extensions of faces outside the actual squares. The 15 nonempty subsets give $4\cdot6^3+6\cdot6^2+4\cdot6+1=1105$ candidate patches. Each is bounded by an inside cube. A point outside all four cubes can follow its outward radial ray to infinity, since the cubes have a common center. Thus exactly the components in these 15 strata are bounded.
+
+A rational point certifies a feasible patch. For an infeasible patch we give positive integer weights on rows $a_t\cdot x<b_t$ whose weighted normals sum to zero and whose weighted right sides sum to a nonpositive number. Adding those strict inequalities gives a contradiction. The same two tests decide the intersections needed for connectivity.
+
+It suffices to join overlapping patches that differ in just one choice of violated face. If two patches contain the same point, change their differing choices one at a time. The point satisfies every intermediate patch and belongs to every consecutive overlap. Each graph component therefore gives a connected union of patches. These unions are open and pairwise disjoint, so they are precisely the connected components of the stratum. [General open-cover lemma](../../CubeRegions/Four/PatchCover.lean)
+
+Of the 1105 patches, 910 are empty and 195 have rational witnesses. Among the feasible patches there are 12 certified joins, each joining a different pair of patches. All 252 single-choice comparisons between distinct labels have infeasibility certificates. This leaves 183 components.
+
+## The unrestricted upper bound
+
+Write $e_{ij}=b_1(\partial Q_i\cap\partial Q_j;\mathbb Q)$. The four-cube argument gives $R\le129+\sum_{i<j}e_{ij}$. The manuscript's pair bound gives $e_{ij}\le11$, hence $R\le195$. A pair with $e_{ij}\le6$ saves at least five from this ceiling. These Lean statements use the same Alexander duality and Mayer–Vietoris inputs as the repository's three-polyhedron result. [Four-cube inequalities](../../CubeRegions/Four/Upper.lean)
+
+For the sharper geometric estimate, call a pair regular when the cubes share no facet plane and their closed edge skeletons are disjoint. Six regular pairs give at most 153 regions. Any four-cube arrangement with at least 183 regions has at least five exceptional pairs. The proof of this refinement is in the [regular-pair note](regular-pairs.md).
