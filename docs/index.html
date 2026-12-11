@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escher compound · Cube Regions</title>
+  <meta name="description" content="Rotate the Escher compound, separate its bounded regions and inspect their coordinates.">
+  <link rel="stylesheet" href="Three/visualizer/style.css">
+  <script defer src="Three/visualizer/geometry.js"></script>
+  <script defer src="Three/visualizer/viewer.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="cube" viewBox="0 0 24 24">
+      <path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12M3 7l9 5 9-5"/>
+    </symbol>
+    <symbol id="pieces" viewBox="0 0 24 24">
+      <path d="m12 1 7 3.8-7 3.8-7-3.8ZM2.5 9l7 4v8l-7-4Zm19 0-7 4v8l7-4Z"/>
+    </symbol>
+    <symbol id="layers" viewBox="0 0 24 24">
+      <path d="m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/>
+    </symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24">
+      <path d="M5 2.5h9L19 8v13.5H5ZM14 3v5h5M9 12h6m-6 4h6"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.8-.25.8-.56v-2.22c-3.24.7-3.93-1.38-3.93-1.38-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.11-.75.41-1.26.74-1.56-2.59-.29-5.31-1.29-5.31-5.75 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.2a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.6.24 2.78.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.47-2.73 5.45-5.33 5.74.42.36.79 1.07.79 2.16v3.24c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="question" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 1 1 4.4 2.4c-1.4.9-1.7 1.4-1.7 2.1M12 17h.01"/>
+    </symbol>
+    <symbol id="eye" viewBox="0 0 24 24">
+      <path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <symbol id="hidden" viewBox="0 0 24 24">
+      <path d="M3 3l18 18M9 5q7-2 13 7l-3 4M6 7l-4 5q6 9 14 6M10 10a3 3 0 0 0 4 4"/>
+    </symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="contract" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24">
+      <path d="M3 10a9 9 0 1 1 1.8 7M3 4v6h6"/>
+    </symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <g stroke-width="1.7" stroke-linejoin="round" fill-opacity=".23">
+          <path d="m20 2 16 9-16 9-16-9Z" fill="#8a74fc" stroke="#6551d7"/>
+          <path d="m4 11 16 9v18L4 29Z" fill="#08b6a0" stroke="#008775"/>
+          <path d="m36 11-16 9v18l16-9Z" fill="#ff845c" stroke="#ec5b2e"/>
+          <path d="M20 2v18L4 29m16-9 16 9" fill="none" stroke="#293142"/>
+        </g>
+      </svg>
+      Cube Regions
+    </div>
+    <nav aria-label="Resources">
+      <a href="Three/paper/main.pdf" target="_blank" rel="noopener" aria-label="Paper (PDF)">
+        <svg><use href="#paper"/></svg> <span>Paper</span> <svg class="external"><use href="#external"/></svg>
+      </a>
+      <a href="https://github.com/vltanh/lean4-cube-regions" target="_blank" rel="noopener" aria-label="GitHub repository">
+        <svg><use href="#github"/></svg> <span>GitHub</span> <svg class="external"><use href="#external"/></svg>
+      </a>
+      <button id="help" title="How to use the visualizer" aria-label="Help"><svg><use href="#question"/></svg></button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="stage">
+      <canvas id="scene" tabindex="0" aria-label="Escher compound. Drag or use the arrow keys to rotate. Use plus and minus to zoom.">
+        The bounded regions lie inside at least one of the overlapping cubes.
+      </canvas>
+      <noscript>Enable JavaScript to explore the compound.</noscript>
+      <div class="modes toolbar" role="group" aria-label="View">
+        <button data-mode="cubes" aria-pressed="true"><svg><use href="#cube"/></svg>Cubes</button>
+        <button data-mode="regions" aria-pressed="false"><svg><use href="#pieces"/></svg>Regions</button>
+        <button data-mode="slice" aria-pressed="false"><svg><use href="#layers"/></svg>Slice</button>
+      </div>
+      <button class="toolbar" id="expand-view" aria-label="Expand view" title="Expand view"><svg><use href="#expand"/></svg></button>
+      <canvas id="axes" width="220" height="220" aria-hidden="true"></canvas>
+      <div class="camera toolbar" role="group" aria-label="Camera controls">
+        <button id="spin" aria-pressed="false"><svg><use href="#play"/></svg><span>Auto-rotate</span></button>
+        <button id="zoom-out" aria-label="Zoom out" title="Zoom out"><svg><use href="#minus"/></svg></button>
+        <output id="zoom" aria-label="Zoom">100%</output>
+        <button id="zoom-in" aria-label="Zoom in" title="Zoom in"><svg><use href="#plus"/></svg></button>
+        <button id="reset-view" aria-label="Reset view" title="Reset view"><svg><use href="#reset"/></svg></button>
+      </div>
+    </div>
+
+    <aside aria-label="Compound controls">
+      <h1>Escher compound</h1>
+      <p id="description">The cubes share a center. Each turns 45° about a different axis.</p>
+
+      <section id="shells">
+        <h2>Cube shells</h2>
+        <div id="cube-list"></div>
+        <label for="opacity">Face opacity <output id="opacity-value" for="opacity"></output></label>
+        <input type="range" min="0" max="100" value="35" id="opacity">
+      </section>
+
+      <section id="spacing" hidden>
+        <label for="distance">Region separation <output id="distance-value" for="distance"></output></label>
+        <input type="range" min="0" max="100" value="55" id="distance">
+      </section>
+      <section id="slicing" hidden>
+        <label for="height">Slice height <output id="height-value" for="height"></output></label>
+        <input type="range" min="-141" max="141" value="50" id="height">
+        <button class="text-button" id="center">Slice through center</button>
+      </section>
+
+      <section id="breakdown">
+        <h2><span id="count-title">Bounded regions</span> <span id="count"></span></h2>
+        <div id="groups"></div>
+        <button id="all" class="text-button" hidden>Show all regions</button>
+      </section>
+      <button id="separate" class="primary"><svg><use href="#pieces"/></svg>Pull apart regions</button>
+
+      <section id="inspector" hidden>
+        <div class="inspector-heading">
+          <h2 id="inspector-title">Inspect a region</h2>
+          <button id="previous" aria-label="Previous region" title="Previous region"><svg><use href="#prev"/></svg></button>
+          <button id="next-region" aria-label="Next region" title="Next region"><svg><use href="#next"/></svg></button>
+          <button id="clear" aria-label="Clear selection" title="Clear selection" hidden><svg><use href="#close"/></svg></button>
+        </div>
+        <div id="details" aria-live="polite"></div>
+      </section>
+    </aside>
+  </main>
+
+  <dialog aria-labelledby="help-title">
+    <form method="dialog">
+      <button aria-label="Close help" autofocus><svg><use href="#close"/></svg></button>
+    </form>
+    <h2 id="help-title">Exploring the compound</h2>
+    <p>Drag or use the arrow keys to turn the model. Pinch, scroll, or press + and − to zoom. Press Escape to leave the expanded view.</p>
+    <p><strong>Cubes.</strong> Toggle a shell to see how the cubes fit together. Set opacity to zero to see the wireframe.</p>
+    <p><strong>Regions.</strong> Each piece is a connected compartment bounded by cube faces. Pull the pieces apart or select a row to see the pieces inside exactly that many cubes.</p>
+    <p><strong>Slice.</strong> Move a horizontal plane through the compound. A region appears only when the plane meets its interior.</p>
+    <p>Select a piece or use the region arrows to see its witness, a point used in the Lean proof. A dot marks it in the 3D view. Coordinates refer to the assembled compound, with the center at the origin and cube side length 2.</p>
+  </dialog>
+</body>
+</html>

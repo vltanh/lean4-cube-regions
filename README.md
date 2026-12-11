@@ -18,6 +18,11 @@ faces. [Manuscript](docs/Three/paper/main.pdf) · [LaTeX source and build instru
 
 *The three equal cubes share a center. Each turns by 45° about a different coordinate axis.*
 
+Open [`docs/index.html`](docs/index.html) in a browser from a local checkout
+to rotate the compound. Choose **Pull apart regions** to separate the pieces
+and select one to see its witness coordinates. **Slice** shows a horizontal
+cross section. The visualizer works offline.
+
 ## Results
 
 A region is a bounded connected component of the complement of the union
